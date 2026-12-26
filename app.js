@@ -7,6 +7,10 @@ try {
   console.warn("Não foi possível ler o progresso salvo.", error);
   progress = {};
 }
+if (!progress || typeof progress !== "object" || Array.isArray(progress)) {
+  console.warn("Formato de progresso inválido. Iniciando com progresso vazio.");
+  progress = {};
+}
 
 function setProgress(section, completed) {
   progress[section] = completed;
@@ -56,7 +60,13 @@ function renderPage(page) {
     overview: overviewView, today: todayView, curriculum: curriculumView, python: pythonView,
     projects: projectsView, assessments: assessmentsView, english: englishView, enem: enemView
   };
-  content.innerHTML = (views[page] || overviewView)();
+  try {
+    content.innerHTML = (views[page] || overviewView)();
+  } catch (error) {
+    console.error("Falha ao renderizar a página " + page, error);
+    content.innerHTML = `<section style="max-width:760px;margin:48px auto;padding:28px;border:1px solid #744;background:#211719;border-radius:14px;color:#fff;font:14px/1.6 Arial,sans-serif"><h1 style="margin-top:0">A tela encontrou um erro</h1><p>A Aranha Academy conseguiu abrir, mas ocorreu uma falha ao montar este conteúdo.</p><pre style="white-space:pre-wrap;color:#ffb4b4">${String(error && error.stack || error)}</pre><button onclick="location.reload()" style="padding:10px 16px;border:0;border-radius:8px;cursor:pointer">Recarregar página</button></section>`;
+    return;
+  }
   content.querySelectorAll("[data-toggle-progress]").forEach(button => {
     button.addEventListener("click", () => setProgress(button.dataset.toggleProgress, !progress[button.dataset.toggleProgress]));
   });
