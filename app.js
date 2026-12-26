@@ -104,7 +104,7 @@ function todayView(){return `
    <button type="button" class="reader-btn" onclick="resumeLessonReader()">▶ Continuar</button>
    <button type="button" class="reader-btn reader-stop" onclick="stopLessonReader()">■ Parar</button>
   </div>
-  <div class="reader-settings"><label for="reader-rate">Velocidade</label><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.85">Mais devagar</option><option value="1" selected>Normal</option><option value="1.15">Um pouco mais rápido</option><option value="1.3">Rápido</option></select><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
+  <div class="reader-settings"><label for="reader-voice">Voz</label><select id="reader-voice" aria-label="Escolher voz da leitura"><option value="">Carregando vozes disponíveis...</option></select><label for="reader-rate">Velocidade</label><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.85">Mais devagar</option><option value="1" selected>Normal</option><option value="1.15">Um pouco mais rápido</option><option value="1.3">Rápido</option></select><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
  </section>
 <section class="session-plan">
  <div class="session-plan-head"><div><div class="section-kicker">PLANO DA SESSÃO</div><h2>O percurso de hoje</h2><p>Tempo estimado de trabalho ativo. Faça uma pausa curta quando precisar.</p></div><span class="session-total">160 min</span></div>
@@ -126,7 +126,7 @@ function todayView(){return `
  <section class="lesson-section"><div class="section-kicker">01 · RECUPERAÇÃO DA AULA 4</div><h2>O que ficou da última aula?</h2><p>Na Aula 4, o conteúdo originalmente planejado em Java foi adaptado para Python, conforme sua preferência. O foco foi consolidar fundamentos: variáveis e tipos, <code>type()</code>, entrada e saída com <code>input()</code> e <code>print()</code>, conversões, operadores, condicionais, indentação e cálculo de porcentagem. A aplicação foi um sistema de compras com desconto de 10%.</p><div class="recap-grid"><div><b>Dados</b><small>int, float, str, bool e atribuição de valores.</small></div><div><b>Entrada e saída</b><small>Receber informações, converter tipos e exibir resultados.</small></div><div><b>Decisão</b><small>Operadores relacionais e lógicos, if/else.</small></div><div><b>Aplicação</b><small>Regra de negócio simples: calcular desconto e total.</small></div></div><div class="teacher-note"><b>Recuperação ativa · 10 minutos</b><p>Sem abrir a aula anterior, escreva em papel ou no campo de notas três coisas: como converter uma entrada em número, como uma condição decide um caminho e como calcular um desconto percentual. Depois confira suas anotações. Não é para decorar, é para descobrir o que você realmente lembra.</p></div></section>
  <section class="lesson-section"><div class="section-kicker">02 · CONCEITOS E MODELO MENTAL</div><h2>Por que existe orientação a objetos?</h2><p>Em programas pequenos, variáveis e funções isoladas podem bastar. Quando o sistema cresce, dados relacionados e operações sobre esses dados precisam de organização. A orientação a objetos permite agrupar estado e comportamento em unidades chamadas objetos.</p><div class="concept-pair"><div><span>CLASSE</span><b>Modelo</b><small>Define estrutura e comportamento possíveis.</small></div><div class="concept-arrow">→</div><div><span>OBJETO</span><b>Instância</b><small>Uma entidade criada a partir da classe, com seu próprio estado.</small></div></div><p><b>Atributo</b> é um dado associado ao objeto. <b>Método</b> é uma função definida na classe que descreve um comportamento. <code>self</code> referencia a instância que está executando o método. <code>__init__</code> inicializa o estado quando uma instância é criada.</p><div class="teacher-note"><b>Distinção importante</b><p>A classe não é o objeto. A classe define como objetos daquele tipo podem ser estruturados. Duas instâncias da mesma classe podem manter dados diferentes.</p></div></section>
  <section class="lesson-section"><div class="section-kicker">03 · LEITURA TÉCNICA</div><h2>Analise antes de escrever.</h2><p>Considere uma aplicação de biblioteca. O sistema precisa representar livros, leitores e empréstimos. Antes de programar, pense quais informações pertencem a cada entidade e quais ações o sistema precisa oferecer. Essa etapa de modelagem evita transformar todo problema em uma coleção desorganizada de variáveis.</p><div class="analysis-table"><div><b>Elemento</b><b>Pergunta de projeto</b></div><div><span>Estado</span><span>Quais dados precisam continuar associados à entidade?</span></div><div><span>Comportamento</span><span>Quais operações fazem sentido para essa entidade?</span></div><div><span>Responsabilidade</span><span>O que essa classe deve fazer e o que pertence a outra?</span></div></div></section>
- <section class="lesson-section"><div class="section-kicker">04 · VÍDEO DE ESTUDO</div><h2>Aprofundamento em classes e objetos</h2><p>Use o vídeo como apoio para consolidar os conceitos. Não copie o código durante a explicação: pause e tente prever o resultado antes de continuar.</p><a class="video-feature" href="https://www.youtube.com/watch?v=iLRZi0Gu8Go" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iLRZi0Gu8Go/hqdefault.jpg" alt="Miniatura do curso de Programação Orientada a Objetos em Python"><div class="video-feature-info"><span class="section-kicker">FREECODECAMP · PYTHON OOP</span><b>Python Object Oriented Programming (OOP) · Full Course</b><small>Classes, objetos, atributos, métodos e princípios de POO · em inglês</small><em>Abrir vídeo no YouTube ↗</em></div></a><p class="muted-note">O vídeo é em inglês. Ative legendas automáticas se precisar e priorize os conceitos apresentados nesta aula em português.</p></section>
+ <section class="lesson-section"><div class="section-kicker">04 · VÍDEO DE ESTUDO</div><h2>Aprofundamento em classes e objetos</h2><p>Use o vídeo como apoio para consolidar os conceitos. Não copie o código durante a explicação: pause e tente prever o resultado antes de continuar.</p><a class="video-feature" href="https://www.youtube.com/watch?v=97A_Cyyh-eU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/97A_Cyyh-eU/hqdefault.jpg" alt="Miniatura da aula em português sobre classes e orientação a objetos em Python"><div class="video-feature-info"><span class="section-kicker">HASHTAG PROGRAMAÇÃO · EM PORTUGUÊS</span><b>Como Funcionam Classes e Programação Orientada a Objetos em Python</b><small>Explicação em português com exemplo prático · cerca de 10 minutos</small><em>Assistir aula em português ↗</em></div></a><p class="muted-note">Para aprofundar depois, consulte também a <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dn_RXXoa3Ameh77f95Hgwv3" target="_blank" rel="noopener">playlist de POO em Python do Curso em Vídeo</a>, também em português.</p></section>
  <section class="lesson-section"><div class="section-kicker">05 · LABORATÓRIO AUTÔNOMO</div><h2>Agora você implementa. Sem molde.</h2><p>Não há código inicial, pseudocódigo ou sequência de comandos. Leia os requisitos, planeje a solução e escreva do zero. Se travar, descreva primeiro o problema com suas palavras; peça uma pista conceitual, não a resposta pronta.</p><div class="challenge-brief"><div class="challenge-level">DESAFIO 01 · MODELAGEM</div><h3>Cadastro de biblioteca</h3><p>Implemente um pequeno domínio de biblioteca com as seguintes regras:</p><ul><li>Deve existir uma classe que represente um livro e mantenha título, autor e disponibilidade.</li><li>O sistema deve permitir consultar os dados de um livro sem acessar diretamente a representação interna do objeto.</li><li>Deve ser possível registrar empréstimo e devolução, respeitando o estado atual de disponibilidade.</li><li>Uma operação inválida não pode alterar o estado do objeto.</li><li>Crie pelo menos três instâncias e demonstre cenários diferentes.</li><li>O programa deve apresentar mensagens compreensíveis para cada operação.</li></ul><h4>Critérios de aceitação</h4><ol><li>O mesmo livro não pode ser emprestado duas vezes seguidas.</li><li>Não deve ser possível devolver um livro que já está disponível.</li><li>O estado de uma instância não pode alterar o estado das outras.</li><li>O código deve ter nomes claros e responsabilidades coerentes.</li><li>Você deve explicar em texto como cada requisito foi atendido.</li></ol><p class="no-hints">Não há exemplo pronto nesta atividade. A solução é sua.</p></div><textarea id="code-editor" class="code-editor code-editor-large" spellcheck="false" placeholder="Escreva sua solução completa aqui, começando do zero..."></textarea><div class="editor-actions"><button class="subtle-btn" onclick="copyCode()">Copiar código</button><a class="resource-link" target="_blank" rel="noopener" href="https://colab.research.google.com/#create=true">Executar no Google Colab ↗</a></div><p class="muted-note">O editor guarda seu rascunho enquanto esta página estiver aberta. Copie seu código antes de sair. Para receber correção, anexe o arquivo ou cole o código na conversa do ChatGPT.</p></section>
  <section class="lesson-section"><div class="section-kicker">06 · AVALIAÇÃO DE RACIOCÍNIO</div><h2>Questões de análise</h2><p>Escolha uma alternativa por questão. As perguntas avaliam interpretação e aplicação, não apenas memorização.</p>
  <div class="quiz-question"><b>1. Duas instâncias de uma mesma classe possuem valores diferentes em um atributo de instância. Qual explicação é a mais adequada?</b>${quiz("q1",["A classe é duplicada automaticamente para cada objeto","Cada instância mantém seu próprio estado","Atributos de instância são sempre globais","O método __init__ é executado apenas uma vez","Python impede valores diferentes em instâncias da mesma classe"])}</div>
@@ -198,6 +198,43 @@ document.querySelector("#page-content").addEventListener("click", event => {
 let lessonReaderChunks = [];
 let lessonReaderIndex = 0;
 let lessonReaderActive = false;
+let lessonReaderVoices = [];
+
+function populateReaderVoices() {
+  const select = document.querySelector("#reader-voice");
+  if (!select || !("speechSynthesis" in window)) return;
+  const previous = select.value || localStorage.getItem("aranha-reader-voice") || "";
+  lessonReaderVoices = window.speechSynthesis.getVoices();
+  select.innerHTML = "";
+  const preferred = lessonReaderVoices.filter(voice => /^pt[-_]BR$/i.test(voice.lang));
+  const otherPortuguese = lessonReaderVoices.filter(voice => /^pt/i.test(voice.lang) && !preferred.includes(voice));
+  const remaining = lessonReaderVoices.filter(voice => !preferred.includes(voice) && !otherPortuguese.includes(voice));
+  const ordered = [...preferred, ...otherPortuguese, ...remaining];
+  if (!ordered.length) {
+    select.add(new Option("Voz padrão do navegador", ""));
+    return;
+  }
+  ordered.forEach((voice, index) => {
+    const language = voice.lang || "idioma não informado";
+    const option = new Option((/^pt/i.test(language) ? "🇧🇷 " : "") + voice.name + " · " + language, voice.voiceURI);
+    select.add(option);
+  });
+  const saved = ordered.find(voice => voice.voiceURI === previous);
+  const brazilian = preferred[0] || otherPortuguese[0];
+  select.value = (saved || brazilian || ordered[0]).voiceURI;
+  select.onchange = () => {
+    localStorage.setItem("aranha-reader-voice", select.value);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    lessonReaderActive = false;
+    setReaderStatus("Voz selecionada. Clique em Ouvir aula para começar.");
+  };
+}
+if ("speechSynthesis" in window) {
+  populateReaderVoices();
+  window.speechSynthesis.onvoiceschanged = populateReaderVoices;
+  window.addEventListener("load", populateReaderVoices);
+}
+
 function setReaderStatus(message) {
   const status = document.querySelector("#reader-status");
   if (status) status.textContent = message;
@@ -242,6 +279,12 @@ function speakNextLessonChunk() {
   }
   const utterance = new SpeechSynthesisUtterance(lessonReaderChunks[lessonReaderIndex]);
   utterance.lang = "pt-BR";
+  const selectedVoiceURI = document.querySelector("#reader-voice")?.value;
+  const selectedVoice = lessonReaderVoices.find(voice => voice.voiceURI === selectedVoiceURI);
+  if (selectedVoice) {
+    utterance.voice = selectedVoice;
+    utterance.lang = selectedVoice.lang || "pt-BR";
+  }
   utterance.rate = Number(document.querySelector("#reader-rate")?.value || 1);
   utterance.onstart = () => setReaderStatus("Lendo trecho " + (lessonReaderIndex + 1) + " de " + lessonReaderChunks.length + "…");
   utterance.onend = () => {
