@@ -1,121 +1,22 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
-
-const configured = SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("COLE_AQUI") &&
-  SUPABASE_ANON_KEY.length > 20 &&
-  !SUPABASE_ANON_KEY.includes("COLE_AQUI");
-
-const authScreen = document.querySelector("#auth-screen");
-const appScreen = document.querySelector("#app-screen");
-const authForm = document.querySelector("#auth-form");
-const authMessage = document.querySelector("#auth-message");
-const setupNote = document.querySelector("#setup-note");
-const authTitle = document.querySelector("#auth-title");
-const authSubtitle = document.querySelector("#auth-subtitle");
-const authSubmit = document.querySelector("#auth-submit");
-const authSwitch = document.querySelector("#auth-switch");
-const toggleAuth = document.querySelector("#toggle-auth");
-
-let supabase = null;
-let signUpMode = false;
-let currentUser = null;
 let progress = {};
 let currentPage = "overview";
 
-if (configured) {
-  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  setupNote.classList.add("hidden");
-} else {
-  authSubmit.disabled = true;
-  authSubmit.textContent = "Configure o acesso no README";
-  setupNote.classList.remove("hidden");
+try {
+  progress = JSON.parse(localStorage.getItem("aranha-academy-progress") || "{}");
+} catch (error) {
+  console.warn("Não foi possível ler o progresso salvo.", error);
+  progress = {};
 }
 
-toggleAuth.addEventListener("click", () => {
-  signUpMode = !signUpMode;
-  authTitle.textContent = signUpMode ? "Crie seu acesso." : "Bem-vindo de volta.";
-  authSubtitle.textContent = signUpMode ? "Sua conta pessoal começa aqui." : "Entre para continuar sua formação.";
-  authSubmit.innerHTML = signUpMode ? 'Criar conta <span>↗</span>' : 'Entrar na plataforma <span>↗</span>';
-  authSwitch.innerHTML = signUpMode
-    ? 'Já possui uma conta? <button type="button" id="toggle-auth">Entrar</button>'
-    : 'Primeiro acesso? <button type="button" id="toggle-auth">Criar minha conta</button>';
-  document.querySelector("#toggle-auth").addEventListener("click", () => toggleAuth.click());
-  authMessage.textContent = "";
-});
-
-authForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!supabase) return;
-  authSubmit.disabled = true;
-  authMessage.textContent = "Verificando acesso...";
-  const email = document.querySelector("#email").value.trim();
-  const password = document.querySelector("#password").value;
-  const result = signUpMode
-    ? await supabase.auth.signUp({ email, password })
-    : await supabase.auth.signInWithPassword({ email, password });
-  authSubmit.disabled = false;
-  if (result.error) {
-    authMessage.textContent = friendlyError(result.error.message);
-    return;
-  }
-  if (signUpMode && !result.data.session) {
-    authMessage.textContent = "Conta criada. Confirme seu e-mail e depois entre na plataforma.";
-    return;
-  }
-  if (result.data.user) await enterApp(result.data.user);
-});
-
-function friendlyError(message) {
-  if (message.includes("Invalid login credentials")) return "E-mail ou senha incorretos.";
-  if (message.toLowerCase().includes("already registered")) return "Este e-mail já possui uma conta.";
-  if (message.toLowerCase().includes("password")) return "A senha precisa ter pelo menos 8 caracteres.";
-  return message;
-}
-
-async function enterApp(user) {
-  currentUser = user;
-  authScreen.classList.add("hidden");
-  appScreen.classList.remove("hidden");
-  const email = user.email || "Estudante";
-  document.querySelector("#user-email").textContent = email;
-  document.querySelector("#user-avatar").textContent = email[0].toUpperCase();
-  document.querySelector("#top-avatar").textContent = email[0].toUpperCase();
-  await loadProgress();
-  renderPage("overview");
-}
-
-async function loadProgress() {
-  const { data, error } = await supabase.from("academy_progress")
-    .select("section, completed").eq("user_id", currentUser.id);
-  if (error) {
-    console.error(error);
-    progress = {};
-    return;
-  }
-  progress = Object.fromEntries((data || []).map(item => [item.section, item.completed]));
-}
-
-async function setProgress(section, completed) {
-  const { error } = await supabase.from("academy_progress").upsert({
-    user_id: currentUser.id, section, completed, updated_at: new Date().toISOString()
-  }, { onConflict: "user_id,section" });
-  if (error) {
-    alert("Não foi possível salvar seu progresso. Confira a configuração do banco.");
-    return;
-  }
+function setProgress(section, completed) {
   progress[section] = completed;
+  try {
+    localStorage.setItem("aranha-academy-progress", JSON.stringify(progress));
+  } catch (error) {
+    alert("Não foi possível salvar neste navegador.");
+  }
   renderPage(currentPage);
 }
-
-document.querySelector("#logout-btn").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  currentUser = null;
-  progress = {};
-  appScreen.classList.add("hidden");
-  authScreen.classList.remove("hidden");
-  document.querySelector("#password").value = "";
-});
 
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
@@ -220,7 +121,4 @@ document.querySelector("#page-content").addEventListener("click", event => {
   renderPage(page);
 });
 
-if (configured) {
-  const { data } = await supabase.auth.getSession();
-  if (data.session?.user) await enterApp(data.session.user);
-}
+renderPage("overview");
