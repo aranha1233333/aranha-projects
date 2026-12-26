@@ -119,3 +119,17 @@ body{font-size:16px}
 .reader-controls{display:flex;flex-wrap:wrap;gap:7px}.reader-btn{border:1px solid #526057;background:#29332d;color:#e7ece8;border-radius:7px;padding:10px 12px;font:600 12px Inter,sans-serif;cursor:pointer}.reader-btn:hover{background:#354239}.reader-play{background:#d5ddd7;color:#151a17;border-color:#d5ddd7}.reader-stop{color:#e0c6c6}
 .reader-settings{display:flex;align-items:center;gap:9px;flex-basis:100%;font-size:11px;color:#aeb8b0}.reader-settings select{background:#151a17;color:#e7ece8;border:1px solid #46534a;border-radius:6px;padding:6px 8px;font:12px Inter,sans-serif}.reader-settings #reader-status{margin-left:auto;font-size:11px;color:#c5d0c8}
 @media(max-width:620px){.lesson-reader{padding:16px}.reader-controls{width:100%}.reader-btn{flex:1;padding:10px 8px;font-size:11px}.reader-settings{flex-wrap:wrap}.reader-settings #reader-status{flex-basis:100%;margin-left:0}}
+
+
+/* Editor simples de código Python */
+.simple-editor-panel{background:#191d1f;border:1px solid #303638;border-radius:13px;padding:25px;margin-top:20px}
+.simple-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.simple-editor-heading h2{font:600 22px "Space Grotesk";margin:8px 0}
+.editor-language{font:700 10px Inter,sans-serif;letter-spacing:1px;color:#c5d0c8;border:1px solid #46534a;border-radius:6px;padding:8px 10px}
+.simple-editor-help{font-size:14px;line-height:1.8;color:#aeb7b0;margin:12px 0 18px}
+.simple-code-editor{display:block;width:100%;min-height:480px;resize:vertical;background:#101413;color:#e1e8e2;border:1px solid #39433d;border-radius:9px;padding:20px;font:14px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;outline:none}
+.simple-code-editor:focus{border-color:#839589;box-shadow:0 0 0 2px #83958922}
+.simple-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}
+.simple-editor-footer>span{font-size:12px;color:#aeb8b0}
+.simple-editor-footer>div{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:620px){.simple-editor-panel{padding:17px}.simple-code-editor{min-height:380px;padding:14px;font-size:13px}.simple-editor-footer{align-items:flex-start;flex-direction:column}.simple-editor-footer>div{width:100%}.simple-editor-footer button{flex:1}}
