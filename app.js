@@ -42,7 +42,7 @@ const lessons = [
 ];
 
 const pageNames = {
-  overview:"VISÃO GERAL", curriculum:"MINHA FORMAÇÃO", python:"LABORATÓRIO PYTHON",
+  overview:"VISÃO GERAL", today:"AULA DE HOJE", curriculum:"MINHA FORMAÇÃO", python:"LABORATÓRIO PYTHON",
   projects:"PROJETOS", assessments:"AVALIAÇÕES", english:"INGLÊS", enem:"PREPARAÇÃO ENEM"
 };
 
@@ -53,7 +53,7 @@ function renderPage(page) {
   document.querySelector("#breadcrumb-current").textContent = pageNames[page] || "VISÃO GERAL";
   const content = document.querySelector("#page-content");
   const views = {
-    overview: overviewView, curriculum: curriculumView, python: pythonView,
+    overview: overviewView, today: todayView, curriculum: curriculumView, python: pythonView,
     projects: projectsView, assessments: assessmentsView, english: englishView, enem: enemView
   };
   content.innerHTML = (views[page] || overviewView)();
@@ -67,7 +67,8 @@ function overviewView() {
   const next = lessons.find(item => !progress[item.id]) || lessons[0];
   return `
     <div class="welcome-row"><div><div class="eyebrow">SEU ESPAÇO DE DESENVOLVIMENTO</div><h1>Olá, estudante<span class="purple-dot">.</span></h1><p class="muted">Sua jornada em Engenharia de Software continua de onde você parou.</p></div><div class="date-chip">✦ &nbsp; PLANO DE FORMAÇÃO</div></div>
-    <section class="hero-card"><div class="hero-copy"><div class="eyebrow light">ARANHA ACADEMY · FORMAÇÃO CONTÍNUA</div><h2>Transforme curiosidade<br>em <span>competência.</span></h2><p>Aprenda os fundamentos, pratique com projetos reais e desenvolva seu raciocínio como engenheiro de software.</p><button class="hero-btn" data-goto="curriculum">Explorar formação <b>↗</b></button></div><div class="hero-graphic"><div class="hero-grid"></div><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><code><span>def</span> construir_futuro():<br>&nbsp;&nbsp; conhecimento = <em>"constante"</em><br>&nbsp;&nbsp; prática = <em>True</em><br>&nbsp;&nbsp; <span>return</span> evolução</code></div><div class="graphic-orbit"></div></div></section>
+    <section class="hero-card"><div class="hero-copy"><div class="eyebrow light">ARANHA ACADEMY · FORMAÇÃO CONTÍNUA</div><h2>Transforme curiosidade<br>em <span>competência.</span></h2><p>Aprenda os fundamentos, pratique com projetos reais e desenvolva seu raciocínio como engenheiro de software.</p><button class="hero-btn" data-goto="today">Abrir aula de hoje <b>↗</b></button></div><div class="hero-graphic"><div class="hero-grid"></div><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><code><span>def</span> construir_futuro():<br>&nbsp;&nbsp; conhecimento = <em>"constante"</em><br>&nbsp;&nbsp; prática = <em>True</em><br>&nbsp;&nbsp; <span>return</span> evolução</code></div><div class="graphic-orbit"></div></div></section>
+    <section class="today-preview"><div><span class="eyebrow">AULA DE HOJE</span><h2>Variáveis, tipos e entrada de dados</h2><p>Aprenda a guardar informações e receber dados com input().</p></div><button class="hero-btn" data-goto="today">Começar aula →</button></section>
     <div class="section-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Seu painel</h2></div><span class="muted tiny">PROGRESSO PESSOAL</span></div>
     <div class="stats-grid">
       <article class="stat-card"><div class="stat-icon violet">▤</div><span class="stat-label">MÓDULOS CONCLUÍDOS</span><strong>${completedCount()}<small> / ${lessons.length}</small></strong><div class="stat-foot">Etapas da formação</div></article>
@@ -79,6 +80,31 @@ function overviewView() {
     <div class="section-heading lower"><div><div class="eyebrow">MAPA DA JORNADA</div><h2>Áreas da formação</h2></div></div>
     <div class="area-grid"><button class="area-card" data-goto="python"><span>⌘</span><b>Programação</b><small>Python e lógica</small></button><button class="area-card" data-goto="projects"><span>◈</span><b>Prática</b><small>Projetos e portfólio</small></button><button class="area-card" data-goto="english"><span>文</span><b>Inglês</b><small>Idioma para tecnologia</small></button><button class="area-card" data-goto="enem"><span>✳</span><b>ENEM</b><small>Preparação acadêmica</small></button></div>`;
 }
+
+
+function todayView(){return `
+<div class="page-intro"><div class="eyebrow">PYTHON · AULA DE HOJE</div><h1>Olá, Aranha<span class="purple-dot">.</span></h1><p class="muted">Hoje você vai aprender variáveis, tipos e entrada de dados.</p></div>
+<section class="lesson-section"><span class="eyebrow">01 · RELEMBRANDO A AULA PASSADA</span><h3>O que faz print()?</h3><p>O comando print() exibe informações na tela. Hoje vamos aprender a guardar e receber informações.</p><label class="quiz-option"><input type="radio" name="warm" value="a"> Recebe dados</label><label class="quiz-option"><input type="radio" name="warm" value="b"> Mostra informações na tela</label><button class="subtle-btn" onclick="document.querySelector('#warm-feedback').textContent=document.querySelector('input[name=warm]:checked')?.value==='b'?'Correto!':'Tente novamente.'">Conferir</button><p id="warm-feedback" class="feedback"></p></section>
+<section class="lesson-section"><span class="eyebrow">02 · INTRODUÇÃO</span><h3>Variáveis e tipos</h3><p>Uma variável associa um nome a um valor. Os tipos básicos são str (texto), int (inteiro), float (decimal) e bool (verdadeiro/falso).</p><pre class="code-sample">nome = "Aranha"
+idade = 15
+altura = 1.75
+estudando = True
+
+print(nome)</pre></section>
+<section class="lesson-section"><span class="eyebrow">03 · ENTRADA DE DADOS</span><h3>Usando input()</h3><p>input() recebe texto digitado. Para trabalhar com números, converta usando int() ou float().</p><pre class="code-sample">nome = input("Seu nome: ")
+idade = int(input("Sua idade: "))
+print("Olá,", nome)
+print("Ano que vem:", idade + 1)</pre></section>
+<section class="lesson-section"><span class="eyebrow">04 · VÍDEO</span><h3>Explicação em vídeo</h3><p>Busca de aulas em português sobre variáveis, tipos e input em Python.</p><a class="resource-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=python+variaveis+tipos+de+dados+input+aula+portugues">Encontrar vídeo da aula ↗</a></section>
+<section class="lesson-section"><span class="eyebrow">05 · SEU EDITOR</span><h3>Escreva seu código</h3><p>Rascunhe aqui e copie para executar no Google Colab. A página não executa Python diretamente.</p><textarea id="code-editor" class="code-editor" spellcheck="false">nome = input("Qual é seu nome? ")
+cidade = input("Em que cidade você mora? ")
+print("Olá,", nome, "de", cidade)</textarea><div class="editor-actions"><button class="subtle-btn" onclick="copyCode()">Copiar código</button><a class="resource-link" target="_blank" rel="noopener" href="https://colab.research.google.com/#create=true">Abrir Google Colab ↗</a></div><label class="upload-label">Anexar captura do exercício <input type="file" id="exercise-image" accept="image/*"></label><img id="exercise-preview" class="exercise-preview hidden" alt="Prévia da captura"></section>
+<section class="lesson-section"><span class="eyebrow">06 · QUESTIONÁRIO</span><h3>Teste sua compreensão</h3><div class="quiz-question"><b>1. Qual tipo representa 8?</b>${quiz("q1",["str","int","float","bool"])}</div><div class="quiz-question"><b>2. O que input() retorna diretamente?</b>${quiz("q2",["int","float","str","bool"])}</div><div class="quiz-question"><b>3. Por que usamos int(input(...))?</b>${quiz("q3",["Converter para inteiro","Mostrar texto","Criar lista","Encerrar programa"])}</div><button class="hero-btn" onclick="gradeQuiz()">Corrigir questionário</button><p id="quiz-result" class="feedback"></p></section>
+<section class="lesson-section"><span class="eyebrow">07 · DESAFIO</span><h3>Monte um programa</h3><p>Peça nome, idade e altura. Converta idade para inteiro e altura para decimal. Depois, mostre os três dados com print().</p><button class="complete-btn" data-toggle-progress="python-aula-variaveis">Marcar aula como concluída</button></section>`;}
+function quiz(name,opts){return opts.map((v,i)=>`<label class="quiz-option"><input type="radio" name="${name}" value="${i}">${String.fromCharCode(65+i)}) ${v}</label>`).join("");}
+window.copyCode=async()=>{const el=document.querySelector("#code-editor");try{await navigator.clipboard.writeText(el.value);alert("Código copiado.");}catch(e){el.select();document.execCommand("copy");}};
+window.gradeQuiz=()=>{const a={q1:"b",q2:"c",q3:"a"};let n=0,missing=false;for(const [k,v] of Object.entries(a)){const x=document.querySelector(`input[name="${k}"]:checked`);if(!x)missing=true;else if(x.value===v)n++;}document.querySelector("#quiz-result").textContent=missing?"Responda às três questões.":`Você acertou ${n} de 3.`;};
+document.addEventListener("change",e=>{if(e.target.id==="exercise-image"&&e.target.files[0]){const p=document.querySelector("#exercise-preview");p.src=URL.createObjectURL(e.target.files[0]);p.classList.remove("hidden");}});
 
 function curriculumView() {
   return `<div class="page-intro"><div class="eyebrow">TRILHA DE APRENDIZAGEM</div><h1>Minha formação<span class="purple-dot">.</span></h1><p class="muted">Uma sequência progressiva: da lógica aos sistemas completos.</p></div>
