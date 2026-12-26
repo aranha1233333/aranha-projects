@@ -1,4 +1,4 @@
 // Preencha este arquivo com a Project URL e a anon/public key do Supabase.
  // Nunca use a chave service_role no navegador.
-export const SUPABASE_URL = "COLE_AQUI_SUA_PROJECT_URL";
-export const SUPABASE_ANON_KEY = "COLE_AQUI_SUA_ANON_PUBLIC_KEY";
+export const SUPABASE_URL = "https://fjiiusqtnqbucxujbyrr.supabase.co/rest/v1/";
+export const SUPABASE_ANON_KEY = "sb_publishable_SNUKbAobHkaqKu-VC3HqmA_AEdhxSdP";
