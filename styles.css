@@ -111,3 +111,11 @@ body{font-size:16px}
   .area-card b{font-size:13px}.area-card small{font-size:11px}
   .welcome-row h1,.page-intro h1{font-size:34px}
 }
+
+/* Leitor de aula: controles exclusivos da página de lição */
+.lesson-reader{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#202724;border:1px solid #46534a;border-radius:12px;padding:19px 22px;margin:0 0 18px}
+.reader-copy{display:flex;align-items:center;gap:12px}.reader-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:#d5ddd7;color:#151a17;font-size:20px}
+.reader-copy b,.reader-copy small{display:block}.reader-copy b{font-size:15px}.reader-copy small{font-size:12px;color:#aeb8b0;margin-top:4px;line-height:1.5}
+.reader-controls{display:flex;flex-wrap:wrap;gap:7px}.reader-btn{border:1px solid #526057;background:#29332d;color:#e7ece8;border-radius:7px;padding:10px 12px;font:600 12px Inter,sans-serif;cursor:pointer}.reader-btn:hover{background:#354239}.reader-play{background:#d5ddd7;color:#151a17;border-color:#d5ddd7}.reader-stop{color:#e0c6c6}
+.reader-settings{display:flex;align-items:center;gap:9px;flex-basis:100%;font-size:11px;color:#aeb8b0}.reader-settings select{background:#151a17;color:#e7ece8;border:1px solid #46534a;border-radius:6px;padding:6px 8px;font:12px Inter,sans-serif}.reader-settings #reader-status{margin-left:auto;font-size:11px;color:#c5d0c8}
+@media(max-width:620px){.lesson-reader{padding:16px}.reader-controls{width:100%}.reader-btn{flex:1;padding:10px 8px;font-size:11px}.reader-settings{flex-wrap:wrap}.reader-settings #reader-status{flex-basis:100%;margin-left:0}}
