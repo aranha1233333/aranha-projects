@@ -133,3 +133,12 @@ body{font-size:16px}
 .simple-editor-footer>span{font-size:12px;color:#aeb8b0}
 .simple-editor-footer>div{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:620px){.simple-editor-panel{padding:17px}.simple-code-editor{min-height:380px;padding:14px;font-size:13px}.simple-editor-footer{align-items:flex-start;flex-direction:column}.simple-editor-footer>div{width:100%}.simple-editor-footer button{flex:1}}
+
+
+/* Execução de Python no editor */
+.code-output-panel{margin-top:18px;border:1px solid #39433d;border-radius:9px;overflow:hidden;background:#101413}
+.output-heading{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#202724;border-bottom:1px solid #39433d;font-size:12px}
+.output-heading span{font-size:11px;color:#aeb8b0}
+.code-output{min-height:100px;max-height:360px;overflow:auto;margin:0;padding:17px;color:#dce6de;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code-output.output-error{color:#f0aaaa}
+#code-run:disabled{opacity:.65;cursor:wait}
