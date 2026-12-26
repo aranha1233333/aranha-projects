@@ -99,6 +99,17 @@ function todayView(){return `
   <div><i>08</i><b>Fechamento e registro</b><span>10 min</span><small>Explicar decisões e anotar o que precisa de revisão.</small></div>
  </div>
 </section>
+
+ <section class="lesson-reader" aria-label="Leitor da aula">
+  <div class="reader-copy"><span class="reader-icon" aria-hidden="true">♫</span><div><b>Ouvir conteúdo da aula</b><small>Leitura em voz alta do texto e das explicações desta página.</small></div></div>
+  <div class="reader-controls">
+   <button type="button" class="reader-btn reader-play" onclick="startLessonReader()">▶ Ouvir aula</button>
+   <button type="button" class="reader-btn" onclick="pauseLessonReader()">Ⅱ Pausar</button>
+   <button type="button" class="reader-btn" onclick="resumeLessonReader()">▶ Continuar</button>
+   <button type="button" class="reader-btn reader-stop" onclick="stopLessonReader()">■ Parar</button>
+  </div>
+  <div class="reader-settings"><label for="reader-rate">Velocidade</label><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.85">Mais devagar</option><option value="1" selected>Normal</option><option value="1.15">Um pouco mais rápido</option><option value="1.3">Rápido</option></select><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
+ </section>
 <div class="lesson-main lesson-main-wide">
  <section class="lesson-section chat-message teacher-message"><div class="message-head"><span class="message-avatar">A</span><div><b>Professor</b><small>ABERTURA DA AULA</small></div></div><h2>Objetivo de aprendizagem</h2><p>Ao final, você deverá conseguir modelar um problema simples com classes, criar objetos independentes, definir estado e comportamento, e explicar por que escolheu essa estrutura.</p><div class="outcome-grid"><div><b>Você precisa compreender</b><small>Classe, objeto, instância, atributo, método, construtor e self.</small></div><div><b>Você precisa demonstrar</b><small>Conseguir projetar e implementar uma solução sem copiar um exemplo.</small></div><div><b>Você precisa justificar</b><small>Explicar como os objetos colaboram e por que a modelagem faz sentido.</small></div></div></section>
  <section class="lesson-section"><div class="section-kicker">01 · RECUPERAÇÃO DA AULA 4</div><h2>O que ficou da última aula?</h2><p>Na Aula 4, o conteúdo originalmente planejado em Java foi adaptado para Python, conforme sua preferência. O foco foi consolidar fundamentos: variáveis e tipos, <code>type()</code>, entrada e saída com <code>input()</code> e <code>print()</code>, conversões, operadores, condicionais, indentação e cálculo de porcentagem. A aplicação foi um sistema de compras com desconto de 10%.</p><div class="recap-grid"><div><b>Dados</b><small>int, float, str, bool e atribuição de valores.</small></div><div><b>Entrada e saída</b><small>Receber informações, converter tipos e exibir resultados.</small></div><div><b>Decisão</b><small>Operadores relacionais e lógicos, if/else.</small></div><div><b>Aplicação</b><small>Regra de negócio simples: calcular desconto e total.</small></div></div><div class="teacher-note"><b>Recuperação ativa · 10 minutos</b><p>Sem abrir a aula anterior, escreva em papel ou no campo de notas três coisas: como converter uma entrada em número, como uma condição decide um caminho e como calcular um desconto percentual. Depois confira suas anotações. Não é para decorar, é para descobrir o que você realmente lembra.</p></div></section>
@@ -170,4 +181,84 @@ document.querySelector("#page-content").addEventListener("click", event => {
   renderPage(page);
 });
 
-renderPage("overview");
+
+
+// Leitor de voz: aparece somente na página da aula (todayView).
+let lessonReaderChunks = [];
+let lessonReaderIndex = 0;
+let lessonReaderActive = false;
+function setReaderStatus(message) {
+  const status = document.querySelector("#reader-status");
+  if (status) status.textContent = message;
+}
+window.startLessonReader = () => {
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    setReaderStatus("Este navegador não oferece leitura em voz alta. Tente uma versão atualizada do Chrome ou Edge.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const lesson = document.querySelector(".lesson-main");
+  if (!lesson) return;
+  const clone = lesson.cloneNode(true);
+  clone.querySelectorAll("button, textarea, input, a, .muted-note").forEach(el => el.remove());
+  const text = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
+  if (!text) {
+    setReaderStatus("Não encontrei texto da aula para ler.");
+    return;
+  }
+  // Divide em trechos curtos para evitar limites de leitura do navegador.
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  lessonReaderChunks = [];
+  let chunk = "";
+  for (const sentence of sentences) {
+    if ((chunk + " " + sentence).length > 850 && chunk) {
+      lessonReaderChunks.push(chunk.trim());
+      chunk = sentence;
+    } else {
+      chunk += " " + sentence;
+    }
+  }
+  if (chunk.trim()) lessonReaderChunks.push(chunk.trim());
+  lessonReaderIndex = 0;
+  lessonReaderActive = true;
+  speakNextLessonChunk();
+};
+function speakNextLessonChunk() {
+  if (!lessonReaderActive || lessonReaderIndex >= lessonReaderChunks.length) {
+    lessonReaderActive = false;
+    setReaderStatus("Leitura concluída.");
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(lessonReaderChunks[lessonReaderIndex]);
+  utterance.lang = "pt-BR";
+  utterance.rate = Number(document.querySelector("#reader-rate")?.value || 1);
+  utterance.onstart = () => setReaderStatus("Lendo trecho " + (lessonReaderIndex + 1) + " de " + lessonReaderChunks.length + "…");
+  utterance.onend = () => {
+    lessonReaderIndex += 1;
+    speakNextLessonChunk();
+  };
+  utterance.onerror = event => {
+    if (event.error !== "canceled" && event.error !== "interrupted") setReaderStatus("A leitura foi interrompida pelo navegador.");
+  };
+  window.speechSynthesis.speak(utterance);
+}
+window.pauseLessonReader = () => {
+  if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause();
+    setReaderStatus("Leitura pausada.");
+  }
+};
+window.resumeLessonReader = () => {
+  if ("speechSynthesis" in window && window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    setReaderStatus("Leitura retomada.");
+  }
+};
+window.stopLessonReader = () => {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  lessonReaderActive = false;
+  lessonReaderChunks = [];
+  lessonReaderIndex = 0;
+  setReaderStatus("Leitura parada.");
+};
+\nrenderPage("overview");
