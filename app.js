@@ -72,6 +72,9 @@ function renderPage(page) {
     const status = content.querySelector("#code-save-status");
     const resetButton = content.querySelector("#code-reset");
     const clearButton = content.querySelector("#code-clear");
+    const runButton = content.querySelector("#code-run");
+    const output = content.querySelector("#code-output");
+    const runStatus = content.querySelector("#code-run-status");
     const savedCode = localStorage.getItem("aranha-code-draft");
     editor.value = savedCode === null ? starterPythonCode : savedCode;
     editor.addEventListener("input", () => {
@@ -91,6 +94,30 @@ function renderPage(page) {
       editor.value = "";
       editor.dispatchEvent(new Event("input"));
       editor.focus();
+    });
+    runButton.addEventListener("click", async () => {
+      runButton.disabled = true;
+      runButton.textContent = "Executando...";
+      runStatus.textContent = "Carregando Python...";
+      output.textContent = "";
+      output.classList.remove("output-error");
+      try {
+        const pyodide = await loadPythonRuntime();
+        let printed = "";
+        pyodide.setStdout({ batched: value => { printed += value + "\\n"; } });
+        pyodide.setStderr({ batched: value => { printed += value + "\\n"; } });
+        pyodide.setStdin({ stdin: () => window.prompt("Digite um valor para o programa:") ?? "" });
+        await pyodide.runPythonAsync(editor.value);
+        output.textContent = printed || "Programa executado. Nenhuma saída foi exibida.";
+        runStatus.textContent = "Execução concluída";
+      } catch (error) {
+        output.textContent = String(error && error.message || error);
+        output.classList.add("output-error");
+        runStatus.textContent = "Ocorreu um erro";
+      } finally {
+        runButton.disabled = false;
+        runButton.textContent = "▶ Executar código";
+      }
     });
   }
   content.querySelectorAll("[data-toggle-progress]").forEach(button => {
@@ -190,13 +217,46 @@ const starterPythonCode = `# Meu primeiro programa em Python
 nome = input("Qual é o seu nome? ")
 print("Olá,", nome)`;
 
+let pyodidePromise = null;
+function loadPythonRuntime() {
+  if (!pyodidePromise) {
+    pyodidePromise = new Promise((resolve, reject) => {
+      const start = async () => {
+        try {
+          if (typeof loadPyodide !== "function") throw new Error("A biblioteca Python não foi carregada.");
+          resolve(await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/" }));
+        } catch (error) {
+          pyodidePromise = null;
+          reject(error);
+        }
+      };
+      let script = document.querySelector("#pyodide-script");
+      if (typeof loadPyodide === "function") {
+        start();
+      } else if (script) {
+        script.addEventListener("load", start, { once: true });
+        script.addEventListener("error", () => { pyodidePromise = null; reject(new Error("Falha ao carregar Python. Verifique sua conexão.")); }, { once: true });
+      } else {
+        script = document.createElement("script");
+        script.id = "pyodide-script";
+        script.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+        script.onload = start;
+        script.onerror = () => { pyodidePromise = null; reject(new Error("Falha ao carregar Python. Verifique sua conexão.")); };
+        document.head.appendChild(script);
+      }
+    });
+  }
+  return pyodidePromise;
+}
+
 function editorView() {
-  return `<div class="page-intro"><div class="eyebrow">ÁREA DE ESCRITA</div><h1>Escrever código<span class="purple-dot">.</span></h1><p class="muted">Um espaço simples para praticar Python e organizar suas ideias.</p></div>
+  return `<div class="page-intro"><div class="eyebrow">ÁREA DE ESCRITA</div><h1>Escrever código<span class="purple-dot">.</span></h1><p class="muted">Escreva, execute e veja o resultado do seu Python aqui mesmo.</p></div>
   <section class="simple-editor-panel">
     <div class="simple-editor-heading"><div><span class="eyebrow">SEU ESPAÇO DE CÓDIGO</span><h2>Editor Python</h2></div><span class="editor-language">PYTHON</span></div>
-    <p class="simple-editor-help">O exemplo abaixo é seu ponto de partida. Você pode apagar, modificar ou escrever um programa do zero. Suas alterações são salvas automaticamente neste navegador.</p>
+    <p class="simple-editor-help">Escreva seu programa e clique em executar. Na primeira vez, o Python será carregado pela internet e pode levar alguns segundos.</p>
     <textarea id="code-editor" class="simple-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor para escrever código Python"></textarea>
-    <div class="simple-editor-footer"><span id="code-save-status" role="status">Salvo neste navegador</span><div><button type="button" class="subtle-btn" id="code-reset">Restaurar exemplo</button><button type="button" class="subtle-btn" id="code-clear">Limpar</button></div></div>
+    <div class="simple-editor-footer"><span id="code-save-status" role="status">Salvo neste navegador</span><div><button type="button" class="subtle-btn" id="code-reset">Restaurar exemplo</button><button type="button" class="subtle-btn" id="code-clear">Limpar</button><button type="button" class="primary-btn" id="code-run">▶ Executar código</button></div></div>
+    <div class="code-output-panel"><div class="output-heading"><b>Resultado</b><span id="code-run-status" role="status">Aguardando execução</span></div><pre id="code-output" class="code-output" aria-live="polite">O resultado do seu programa aparecerá aqui.</pre></div>
   </section>`;
 }
 function projectsView() {
