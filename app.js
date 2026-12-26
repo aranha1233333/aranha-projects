@@ -46,7 +46,7 @@ const lessons = [
 ];
 
 const pageNames = {
-  overview:"VISÃO GERAL", today:"AULA DE HOJE", curriculum:"MINHA FORMAÇÃO", python:"LABORATÓRIO PYTHON",
+  overview:"VISÃO GERAL", today:"AULA DE HOJE", curriculum:"MINHA FORMAÇÃO", python:"LABORATÓRIO PYTHON", editor:"ESCREVER CÓDIGO",
   projects:"PROJETOS", assessments:"AVALIAÇÕES", english:"INGLÊS", enem:"PREPARAÇÃO ENEM"
 };
 
@@ -57,7 +57,7 @@ function renderPage(page) {
   document.querySelector("#breadcrumb-current").textContent = pageNames[page] || "VISÃO GERAL";
   const content = document.querySelector("#page-content");
   const views = {
-    overview: overviewView, today: todayView, curriculum: curriculumView, python: pythonView,
+    overview: overviewView, today: todayView, curriculum: curriculumView, python: pythonView, editor: editorView,
     projects: projectsView, assessments: assessmentsView, english: englishView, enem: enemView
   };
   try {
@@ -66,6 +66,32 @@ function renderPage(page) {
     console.error("Falha ao renderizar a página " + page, error);
     content.innerHTML = `<section style="max-width:760px;margin:48px auto;padding:28px;border:1px solid #744;background:#211719;border-radius:14px;color:#fff;font:14px/1.6 Arial,sans-serif"><h1 style="margin-top:0">A tela encontrou um erro</h1><p>A Aranha Academy conseguiu abrir, mas ocorreu uma falha ao montar este conteúdo.</p><pre style="white-space:pre-wrap;color:#ffb4b4">${String(error && error.stack || error)}</pre><button onclick="location.reload()" style="padding:10px 16px;border:0;border-radius:8px;cursor:pointer">Recarregar página</button></section>`;
     return;
+  }
+  if (page === "editor") {
+    const editor = content.querySelector("#code-editor");
+    const status = content.querySelector("#code-save-status");
+    const resetButton = content.querySelector("#code-reset");
+    const clearButton = content.querySelector("#code-clear");
+    const savedCode = localStorage.getItem("aranha-code-draft");
+    editor.value = savedCode === null ? starterPythonCode : savedCode;
+    editor.addEventListener("input", () => {
+      try {
+        localStorage.setItem("aranha-code-draft", editor.value);
+        status.textContent = "Salvo automaticamente";
+      } catch (error) {
+        status.textContent = "Não foi possível salvar neste navegador";
+      }
+    });
+    resetButton.addEventListener("click", () => {
+      editor.value = starterPythonCode;
+      editor.dispatchEvent(new Event("input"));
+      editor.focus();
+    });
+    clearButton.addEventListener("click", () => {
+      editor.value = "";
+      editor.dispatchEvent(new Event("input"));
+      editor.focus();
+    });
   }
   content.querySelectorAll("[data-toggle-progress]").forEach(button => {
     button.addEventListener("click", () => setProgress(button.dataset.toggleProgress, !progress[button.dataset.toggleProgress]));
@@ -158,6 +184,20 @@ function pythonView() {
   <div class="section-heading"><div><div class="eyebrow">ETAPAS DE APRENDIZAGEM</div><h2>Roteiro Python</h2></div></div>
   <div class="python-steps">${["Variáveis, tipos e entrada de dados","Operadores e expressões","Condicionais: if, elif e else","Laços: for e while","Listas, tuplas e dicionários","Funções e organização do código","Arquivos, erros e tratamento de exceções","Programação orientada a objetos"].map((x,i)=>`<div class="python-step"><span class="step-index">${String(i+1).padStart(2,"0")}</span><div><b>${x}</b><small>${i<2?"Fundamentos iniciais":i<5?"Estruturas de programação":"Construção de programas"}</small></div><span class="step-status">${i===0?"INÍCIO":"BLOQUEIO NÃO APLICADO"}</span></div>`).join("")}</div>
   <div class="tip-box"><span>✦</span><div><b>Regra do laboratório</b><p>Não vamos pular fundamentos. Cada conceito será acompanhado de exemplos, exercícios e pequenos programas.</p></div></div>`;
+}
+
+const starterPythonCode = `# Meu primeiro programa em Python
+nome = input("Qual é o seu nome? ")
+print("Olá,", nome)`;
+
+function editorView() {
+  return `<div class="page-intro"><div class="eyebrow">ÁREA DE ESCRITA</div><h1>Escrever código<span class="purple-dot">.</span></h1><p class="muted">Um espaço simples para praticar Python e organizar suas ideias.</p></div>
+  <section class="simple-editor-panel">
+    <div class="simple-editor-heading"><div><span class="eyebrow">SEU ESPAÇO DE CÓDIGO</span><h2>Editor Python</h2></div><span class="editor-language">PYTHON</span></div>
+    <p class="simple-editor-help">O exemplo abaixo é seu ponto de partida. Você pode apagar, modificar ou escrever um programa do zero. Suas alterações são salvas automaticamente neste navegador.</p>
+    <textarea id="code-editor" class="simple-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor para escrever código Python"></textarea>
+    <div class="simple-editor-footer"><span id="code-save-status" role="status">Salvo neste navegador</span><div><button type="button" class="subtle-btn" id="code-reset">Restaurar exemplo</button><button type="button" class="subtle-btn" id="code-clear">Limpar</button></div></div>
+  </section>`;
 }
 function projectsView() {
   return `<div class="page-intro"><div class="eyebrow">APRENDER FAZENDO</div><h1>Meus projetos<span class="purple-dot">.</span></h1><p class="muted">Seu portfólio de desenvolvimento será construído etapa por etapa.</p></div>
