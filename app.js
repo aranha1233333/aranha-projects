@@ -262,4 +262,5 @@ window.stopLessonReader = () => {
   lessonReaderIndex = 0;
   setReaderStatus("Leitura parada.");
 };
-\nrenderPage("overview");
+
+renderPage("overview");
