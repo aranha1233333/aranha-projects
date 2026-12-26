@@ -61,3 +61,53 @@ body{background:#111315;color:var(--text)}
 .vocab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.vocab-grid span{background:#222826;border:1px solid #343d37;border-radius:7px;padding:12px;text-align:center;font:12px ui-monospace,monospace;color:#d9e1da}
 @media(max-width:850px){.session-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-main-wide .lesson-section{padding:24px}.lesson-hero-wide{padding:30px}.video-feature{grid-template-columns:200px 1fr}}
 @media(max-width:620px){.lesson-hero-wide{padding:23px 19px}.lesson-hero-wide h1{font-size:33px}.session-plan{padding:20px 16px}.session-timeline{grid-template-columns:1fr 1fr;gap:7px}.session-timeline>div{padding:10px;min-height:120px}.session-timeline b{font-size:10px}.session-timeline small{font-size:9px}.lesson-main-wide .lesson-section,.tutor-section{padding:20px 17px}.lesson-main-wide .lesson-section h2{font-size:21px}.lesson-main-wide .lesson-section p,.lesson-main-wide .learning-list{font-size:13px}.outcome-grid,.english-week-grid,.enem-week-grid{grid-template-columns:1fr}.video-feature{grid-template-columns:1fr}.video-feature img{max-height:190px}.tutor-actions{align-items:stretch;flex-direction:column}.tutor-actions .hero-btn{width:100%}.analysis-table>div{grid-template-columns:95px 1fr;font-size:10px;padding:11px}.vocab-grid{grid-template-columns:repeat(3,1fr)}}
+
+
+/* Acessibilidade tipográfica: aumentar a leitura em toda a plataforma */
+:root{font-size:16px}
+body{font-size:16px}
+.sidebar .nav-item{font-size:14px;min-height:48px}
+.side-label{font-size:11px}
+.user-mini strong{font-size:13px}.user-mini small{font-size:11px}
+.breadcrumb{font-size:11px}.topbar-right{font-size:11px}
+.welcome-row p,.page-intro p{font-size:15px}
+.stat-label{font-size:11px}.stat-foot{font-size:12px}
+.nav-item span{font-size:20px}
+.section-heading h2{font-size:23px}
+.panel h3{font-size:19px}.next-lesson h4{font-size:15px}
+.next-lesson p,.panel p{font-size:13px;line-height:1.75}
+.text-btn{font-size:13px}.area-card b{font-size:13px}.area-card small{font-size:11px}
+.module-info h3{font-size:16px}.module-info p{font-size:13px;line-height:1.65}
+.complete-btn{font-size:12px;padding:10px 14px}
+.page-footer{font-size:11px}
+.today-preview h2{font-size:25px}.today-preview p{font-size:15px;line-height:1.8}
+.lesson-hero p{font-size:16px;line-height:1.9}
+.lesson-meta span{font-size:11px;padding:8px 11px}
+.session-plan-head h2{font-size:26px}.session-plan-head p{font-size:14px}
+.session-timeline b{font-size:14px}.session-timeline span,.session-timeline small{font-size:12px;line-height:1.7}
+.lesson-main-wide .lesson-section h2{font-size:28px}
+.lesson-main-wide .lesson-section p,.lesson-main-wide .learning-list{font-size:16px;line-height:2}
+.lesson-main-wide .section-kicker{font-size:12px}
+.lesson-main-wide .code-editor,.code-sample{font-size:15px;line-height:1.9}
+.recap-grid b{font-size:14px}.recap-grid small{font-size:13px;line-height:1.8}
+.outcome-grid b,.english-week-grid b,.enem-week-grid b{font-size:15px}
+.outcome-grid small,.english-week-grid small,.enem-week-grid small{font-size:13px;line-height:1.8}
+.analysis-table>div{font-size:14px;line-height:1.7;padding:15px 18px}
+.challenge-brief h3{font-size:24px}.challenge-brief p,.challenge-brief li{font-size:15px;line-height:1.95}
+.challenge-brief h4{font-size:15px}
+.video-feature-info b{font-size:17px}.video-feature-info small,.video-feature-info em{font-size:13px;line-height:1.7}
+.reflection-box,.tutor-section textarea{font-size:15px;line-height:1.8}
+.tutor-header h2{font-size:26px}.tutor-header p{font-size:15px;line-height:1.9}
+.tutor-actions span{font-size:12px;line-height:1.8}
+.resource-list a b{font-size:15px}.resource-list a small{font-size:13px;line-height:1.8}.resource-list a span{font-size:12px}
+.aside-card h3{font-size:19px}.aside-card p{font-size:13px;line-height:1.8}
+.session-list li{font-size:13px;padding:12px 0}.session-list li span,.aside-card>small{font-size:11px}
+.quiz-option{font-size:14px;line-height:1.7;padding:12px;margin:9px 0}
+@media(max-width:620px){
+  .lesson-main-wide .lesson-section p,.lesson-main-wide .learning-list{font-size:15px}
+  .lesson-main-wide .lesson-section h2{font-size:23px}
+  .session-timeline b{font-size:12px}.session-timeline span,.session-timeline small{font-size:11px}
+  .module-info h3{font-size:14px}.module-info p{font-size:12px}
+  .area-card b{font-size:13px}.area-card small{font-size:11px}
+  .welcome-row h1,.page-intro h1{font-size:34px}
+}
