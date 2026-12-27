@@ -188,3 +188,21 @@ body{font-size:16px}
 .flashcard-face em{color:var(--muted,#a4a9b1);font-size:12px;font-style:normal}
 .flashcard-back{transform:rotateY(180deg);background:var(--panel2,#20232a)}
 .flashcard-tip{margin-top:12px}
+
+
+/* Prova ENEM em painel expansível */
+.exam-accordion{margin-top:18px;border:1px solid var(--border-color,rgba(255,255,255,.12));border-radius:16px;background:var(--surface-2,rgba(255,255,255,.025));overflow:hidden}
+.exam-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;cursor:pointer;list-style:none}
+.exam-accordion>summary::-webkit-details-marker{display:none}
+.exam-accordion>summary span:first-child{display:grid;gap:5px}
+.exam-accordion>summary b{font-size:1rem}
+.exam-accordion>summary small{color:var(--muted,#9b9ba8);font-size:.86rem}
+.exam-chevron{font-size:1.5rem;line-height:1;transition:transform .2s ease}
+.exam-accordion[open]>summary .exam-chevron{transform:rotate(180deg)}
+.exam-questions{padding:4px 20px 20px;border-top:1px solid var(--border-color,rgba(255,255,255,.1))}
+.exam-note{font-size:.85rem;color:var(--muted,#9b9ba8);margin:14px 0}
+.exam-questions .quiz-question{margin:18px 0;padding:16px;border:1px solid var(--border-color,rgba(255,255,255,.1));border-radius:12px}
+.exam-questions .quiz-option{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.exam-questions .quiz-option:has(input:checked){background:rgba(139,92,246,.12)}
+.exam-questions .quiz-option input{margin-top:3px;accent-color:#9b83ff}
+@media(max-width:600px){.exam-accordion>summary{padding:15px}.exam-questions{padding:4px 12px 16px}.exam-questions .quiz-question{padding:12px}}
