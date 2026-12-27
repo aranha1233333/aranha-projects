@@ -180,7 +180,7 @@ function todayView(){return `
  <section class="lesson-section"><div class="section-kicker">02 · CONCEITOS E MODELO MENTAL</div><h2>Por que existe orientação a objetos?</h2><p>Em programas pequenos, variáveis e funções isoladas podem bastar. Quando o sistema cresce, dados relacionados e operações sobre esses dados precisam de organização. A orientação a objetos permite agrupar estado e comportamento em unidades chamadas objetos.</p><div class="concept-pair"><div><span>CLASSE</span><b>Modelo</b><small>Define estrutura e comportamento possíveis.</small></div><div class="concept-arrow">→</div><div><span>OBJETO</span><b>Instância</b><small>Uma entidade criada a partir da classe, com seu próprio estado.</small></div></div><p><b>Atributo</b> é um dado associado ao objeto. <b>Método</b> é uma função definida na classe que descreve um comportamento. <code>self</code> referencia a instância que está executando o método. <code>__init__</code> inicializa o estado quando uma instância é criada.</p><div class="teacher-note"><b>Distinção importante</b><p>A classe não é o objeto. A classe define como objetos daquele tipo podem ser estruturados. Duas instâncias da mesma classe podem manter dados diferentes.</p></div></section>
  <section class="lesson-section"><div class="section-kicker">03 · LEITURA TÉCNICA</div><h2>Analise antes de escrever.</h2><p>Considere uma aplicação de biblioteca. O sistema precisa representar livros, leitores e empréstimos. Antes de programar, pense quais informações pertencem a cada entidade e quais ações o sistema precisa oferecer. Essa etapa de modelagem evita transformar todo problema em uma coleção desorganizada de variáveis.</p><div class="analysis-table"><div><b>Elemento</b><b>Pergunta de projeto</b></div><div><span>Estado</span><span>Quais dados precisam continuar associados à entidade?</span></div><div><span>Comportamento</span><span>Quais operações fazem sentido para essa entidade?</span></div><div><span>Responsabilidade</span><span>O que essa classe deve fazer e o que pertence a outra?</span></div></div></section>
  <section class="lesson-section"><div class="section-kicker">04 · VÍDEO DE ESTUDO</div><h2>Aprofundamento em classes e objetos</h2><p>Use o vídeo como apoio para consolidar os conceitos. Não copie o código durante a explicação: pause e tente prever o resultado antes de continuar.</p><a class="video-feature" href="https://www.youtube.com/watch?v=97A_Cyyh-eU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/97A_Cyyh-eU/hqdefault.jpg" alt="Miniatura da aula em português sobre classes e orientação a objetos em Python"><div class="video-feature-info"><span class="section-kicker">HASHTAG PROGRAMAÇÃO · EM PORTUGUÊS</span><b>Como Funcionam Classes e Programação Orientada a Objetos em Python</b><small>Explicação em português com exemplo prático · cerca de 10 minutos</small><em>Assistir aula em português ↗</em></div></a><p class="muted-note">Para aprofundar depois, consulte também a <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dn_RXXoa3Ameh77f95Hgwv3" target="_blank" rel="noopener">playlist de POO em Python do Curso em Vídeo</a>, também em português.</p></section>
- <section class="lesson-section"><div class="section-kicker">05 · LABORATÓRIO AUTÔNOMO</div><h2>Agora você implementa. Sem molde.</h2><p>Não há código inicial, pseudocódigo ou sequência de comandos. Leia os requisitos, planeje a solução e escreva do zero. Se travar, descreva primeiro o problema com suas palavras; peça uma pista conceitual, não a resposta pronta.</p><div class="challenge-brief"><div class="challenge-level">DESAFIO 01 · MODELAGEM</div><h3>Cadastro de biblioteca</h3><p>Implemente um pequeno domínio de biblioteca com as seguintes regras:</p><ul><li>Deve existir uma classe que represente um livro e mantenha título, autor e disponibilidade.</li><li>O sistema deve permitir consultar os dados de um livro sem acessar diretamente a representação interna do objeto.</li><li>Deve ser possível registrar empréstimo e devolução, respeitando o estado atual de disponibilidade.</li><li>Uma operação inválida não pode alterar o estado do objeto.</li><li>Crie pelo menos três instâncias e demonstre cenários diferentes.</li><li>O programa deve apresentar mensagens compreensíveis para cada operação.</li></ul><h4>Critérios de aceitação</h4><ol><li>O mesmo livro não pode ser emprestado duas vezes seguidas.</li><li>Não deve ser possível devolver um livro que já está disponível.</li><li>O estado de uma instância não pode alterar o estado das outras.</li><li>O código deve ter nomes claros e responsabilidades coerentes.</li><li>Você deve explicar em texto como cada requisito foi atendido.</li></ol><p class="no-hints">Não há exemplo pronto nesta atividade. A solução é sua.</p></div><textarea id="code-editor" class="code-editor code-editor-large" spellcheck="false" placeholder="Escreva sua solução completa aqui, começando do zero..."></textarea><div class="editor-actions"><button class="subtle-btn" onclick="copyCode()">Copiar código</button><a class="resource-link" target="_blank" rel="noopener" href="https://colab.research.google.com/#create=true">Executar no Google Colab ↗</a></div><p class="muted-note">O editor guarda seu rascunho enquanto esta página estiver aberta. Copie seu código antes de sair. Para receber correção, anexe o arquivo ou cole o código na conversa do ChatGPT.</p></section>
+ <section class="lesson-section"><div class="section-kicker">05 · LABORATÓRIO AUTÔNOMO</div><h2>Agora você implementa. Sem molde.</h2><p>Não há código inicial, pseudocódigo ou sequência de comandos. Leia os requisitos, planeje a solução e escreva do zero. Se travar, descreva primeiro o problema com suas palavras; peça uma pista conceitual, não a resposta pronta.</p><div class="challenge-brief"><div class="challenge-level">DESAFIO 01 · MODELAGEM</div><h3>Cadastro de biblioteca</h3><p>Implemente um pequeno domínio de biblioteca com as seguintes regras:</p><ul><li>Deve existir uma classe que represente um livro e mantenha título, autor e disponibilidade.</li><li>O sistema deve permitir consultar os dados de um livro sem acessar diretamente a representação interna do objeto.</li><li>Deve ser possível registrar empréstimo e devolução, respeitando o estado atual de disponibilidade.</li><li>Uma operação inválida não pode alterar o estado do objeto.</li><li>Crie pelo menos três instâncias e demonstre cenários diferentes.</li><li>O programa deve apresentar mensagens compreensíveis para cada operação.</li></ul><h4>Critérios de aceitação</h4><ol><li>O mesmo livro não pode ser emprestado duas vezes seguidas.</li><li>Não deve ser possível devolver um livro que já está disponível.</li><li>O estado de uma instância não pode alterar o estado das outras.</li><li>O código deve ter nomes claros e responsabilidades coerentes.</li><li>Você deve explicar em texto como cada requisito foi atendido.</li></ol><p class="no-hints">Não há exemplo pronto nesta atividade. A solução é sua.</p></div><textarea id="code-editor" class="code-editor code-editor-large" spellcheck="false" placeholder="Escreva sua solução completa aqui, começando do zero..."></textarea><div class="editor-actions"><button class="subtle-btn" onclick="copyCode()">Copiar código</button><a class="resource-link" target="_blank" rel="noopener" href="https://colab.research.google.com/#create=true">Executar no Google Colab ↗</a><button type="button" class="hero-btn" id="grade-code-button" onclick="gradeLessonCode()">Corrigir meu código</button></div><div id="code-grade-result" class="code-grade-result" aria-live="polite"></div><p class="muted-note">A correção verifica sintaxe e critérios estruturais do exercício. Ela ajuda a encontrar pontos faltando, mas a análise final também considera se as regras funcionam corretamente.</p></section>
  <section class="lesson-section"><div class="section-kicker">06 · AVALIAÇÃO DE RACIOCÍNIO</div><h2>Questões de análise</h2><p>Escolha uma alternativa por questão. As perguntas avaliam interpretação e aplicação, não apenas memorização.</p>
  <div class="quiz-question"><b>1. Duas instâncias de uma mesma classe possuem valores diferentes em um atributo de instância. Qual explicação é a mais adequada?</b>${quiz("q1",["A classe é duplicada automaticamente para cada objeto","Cada instância mantém seu próprio estado","Atributos de instância são sempre globais","O método __init__ é executado apenas uma vez","Python impede valores diferentes em instâncias da mesma classe"])}</div>
  <div class="quiz-question"><b>2. Qual é a responsabilidade mais adequada do método __init__?</b>${quiz("q2",["Destruir a classe depois do uso","Inicializar o estado de uma nova instância","Executar todos os métodos automaticamente","Criar uma cópia da classe","Impedir que atributos sejam alterados"])}</div>
@@ -195,9 +195,87 @@ function todayView(){return `
 </div>
 <section class="tutor-section lesson-section"><div class="tutor-header"><div class="message-avatar">A</div><div><div class="section-kicker">CONVERSA DE APOIO</div><h2>Converse com o professor</h2><p>Traga uma dúvida específica, um trecho do seu código ou o erro que apareceu. A orientação começa pelo raciocínio, não pela entrega da resposta pronta.</p></div></div><textarea id="tutor-question" placeholder="Descreva o que tentou fazer, o que esperava que acontecesse e o que aconteceu de verdade..."></textarea><div class="tutor-actions"><span>O envio abre o ChatGPT com sua pergunta preparada. Esta página ainda não possui IA integrada.</span><button class="hero-btn" onclick="sendTutorQuestion()">Preparar pergunta ↗</button></div></section>
 `; }
-function quiz(name,opts){return opts.map((v,i)=>`<label class="quiz-option"><input type="radio" name="${name}" value="${i}">${String.fromCharCode(65+i)}) ${v}</label>`).join("");}
+function quiz(name,opts){return opts.map((v,i)=>`<label class="quiz-option"><input type="radio" name="${name}" value="${String.fromCharCode(97+i)}">${String.fromCharCode(65+i)}) ${v}</label>`).join("");}
 window.copyCode=async()=>{const el=document.querySelector("#code-editor");try{await navigator.clipboard.writeText(el.value);alert("Código copiado.");}catch(e){el.select();document.execCommand("copy");}};
-window.gradeQuiz=()=>{const a={q1:"b",q2:"b",q3:"c",q4:"c",q5:"b",q6:"c",q7:"b",q8:"c"};let n=0,missing=false;for(const [k,v] of Object.entries(a)){const x=document.querySelector(`input[name="${k}"]:checked`);if(!x)missing=true;else if(x.value===v)n++;}document.querySelector("#quiz-result").textContent=missing?"Responda às oito questões.":`Você acertou ${n} de 8. Revise as justificativas das alternativas incorretas.`;};
+window.gradeQuiz=()=>{
+ const answers={q1:"b",q2:"b",q3:"c",q4:"c",q5:"b",q6:"c",q7:"b",q8:"c"};
+ const explanations={
+  q1:"Cada objeto tem seus próprios atributos de instância.",
+  q2:"__init__ inicializa os dados quando o objeto é criado.",
+  q3:"self representa a instância que recebeu a chamada.",
+  q4:"Uma operação inválida deve preservar o estado do livro.",
+  q5:"A regra fica centralizada no objeto responsável por ela.",
+  q6:"Atributos de instância mantêm valores independentes.",
+  q7:"Métodos representam comportamentos definidos na classe.",
+  q8:"Responsabilidades coerentes deixam o sistema mais organizado."
+ };
+ let correct=0, unanswered=0;
+ const rows=[];
+ for(const [key,right] of Object.entries(answers)){
+  const selected=document.querySelector(`input[name="${key}"]:checked`);
+  const number=key.slice(1);
+  if(!selected){unanswered++;rows.push(`<div class="quiz-feedback-row unanswered"><b>Questão ${number}: não respondida.</b><small>Resposta correta: ${right.toUpperCase()}. ${explanations[key]}</small></div>`);}
+  else if(selected.value===right){correct++;rows.push(`<div class="quiz-feedback-row correct"><b>Questão ${number}: correta ✓</b><small>${explanations[key]}</small></div>`);}
+  else{rows.push(`<div class="quiz-feedback-row incorrect"><b>Questão ${number}: incorreta. Você marcou ${selected.value.toUpperCase()}.</b><small>Resposta correta: ${right.toUpperCase()}. ${explanations[key]}</small></div>`);}
+ }
+ const result=document.querySelector("#quiz-result");
+ result.innerHTML=`<strong>Resultado: ${correct}/8 acertos</strong><p>${unanswered?unanswered+" questão(ões) ficaram sem resposta. ":""}Confira a correção individual abaixo.</p><div class="quiz-feedback-list">${rows.join("")}</div>`;
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+window.gradeLessonCode=async()=>{
+ const editor=document.querySelector("#code-editor");
+ const result=document.querySelector("#code-grade-result");
+ const button=document.querySelector("#grade-code-button");
+ const source=editor?.value||"";
+ if(!source.trim()){result.innerHTML="<p>Escreva sua solução antes de pedir a correção.</p>";return;}
+ button.disabled=true;button.textContent="Analisando código...";
+ result.textContent="Verificando sintaxe e estrutura Python...";
+ try{
+  const pyodide=await loadPythonRuntime();
+  pyodide.globals.set("student_source",source);
+  await pyodide.runPythonAsync(`
+import ast, json
+source = student_source
+checks = []
+try:
+    tree = ast.parse(source)
+    syntax_ok = True
+    syntax_message = "Sintaxe Python válida."
+except SyntaxError as error:
+    tree = None
+    syntax_ok = False
+    syntax_message = f"Erro na linha {error.lineno}: {error.msg}"
+if tree is not None:
+    classes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
+    methods = [node for cls in classes for node in cls.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
+    init_ok = any(method.name == "__init__" for method in methods)
+    self_attributes = [node for node in ast.walk(tree) if isinstance(node, ast.Assign) and any(isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self" for target in node.targets)]
+    behavior_methods = [method for method in methods if method.name != "__init__"]
+    conditions = [node for node in ast.walk(tree) if isinstance(node, (ast.If, ast.IfExp))]
+    class_names = {cls.name for cls in classes}
+    instances = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in class_names]
+    print_calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "print"]
+    checks = [
+      ("Classe definida", len(classes) > 0, "Crie uma classe para representar o livro."),
+      ("Construtor __init__", init_ok, "Inicialize os dados do objeto no construtor."),
+      ("Atributos de instância", len(self_attributes) >= 2, "Associe os dados ao objeto usando atributos como self.titulo."),
+      ("Métodos de comportamento", len(behavior_methods) >= 2, "Implemente operações, por exemplo emprestar e devolver."),
+      ("Validação com condição", len(conditions) >= 1, "Use uma condição para impedir operações inválidas."),
+      ("Criação de objetos", len(instances) >= 2, "Demonstre o funcionamento com pelo menos duas instâncias."),
+      ("Mensagens de saída", len(print_calls) >= 1, "Apresente mensagens para explicar o resultado das operações.")
+    ]
+else:
+    checks = [("Sintaxe Python", False, syntax_message)]
+analysis_json = json.dumps({"syntax_ok": syntax_ok, "syntax_message": syntax_message, "checks": checks}, ensure_ascii=False)
+`);
+  const analysis=JSON.parse(pyodide.globals.get("analysis_json").toString());
+  const passed=analysis.checks.filter(item=>item[1]).length;
+  const total=analysis.checks.length;
+  const items=analysis.checks.map(item=>`<div class="code-check-row ${item[1]?"passed":"pending"}"><b>${item[1]?"✓":"○"} ${item[0]}</b><small>${item[1]?"Critério identificado no código.":item[2]}</small></div>`).join("");
+  result.innerHTML=`<div class="code-grade-summary"><strong>${analysis.syntax_ok?passed+" de "+total+" critérios identificados":"Não foi possível analisar a estrutura"}</strong><p>${analysis.syntax_message}</p></div><div class="code-check-list">${items}</div><p class="muted-note">Esta é uma análise automática de estrutura, não uma prova completa de comportamento. Execute o programa e teste empréstimo, devolução e tentativas inválidas.</p>`;
+ }catch(error){result.textContent="Não foi possível concluir a correção: "+String(error.message||error);}
+ finally{button.disabled=false;button.textContent="Corrigir meu código";}
+};
 window.sendTutorQuestion=()=>{const field=document.querySelector("#tutor-question");const question=field?.value.trim();if(!question){alert("Escreva sua dúvida primeiro.");return;}const prompt="Estou estudando Engenharia de Software na minha formação. Estamos na Aula 5, Programação Orientada a Objetos com Python. Minha dúvida é: "+question+" Explique em português, passo a passo, considerando que estou aprendendo.";navigator.clipboard?.writeText(prompt).catch(()=>{});window.open("https://chatgpt.com/","_blank","noopener");alert("Mensagem copiada. Cole na conversa do ChatGPT que abriu.");};
 
 function curriculumView() {
