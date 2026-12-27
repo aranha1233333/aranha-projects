@@ -175,3 +175,16 @@ body{font-size:16px}
 #quiz-result > strong { font-size: 17px; }
 #quiz-result > p { color: var(--muted, #a4a9b1); }
 #grade-code-button:disabled { opacity: .65; cursor: wait; }
+
+
+/* Flashcards interativos da aula */
+.flashcard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.study-flashcard{display:block;width:100%;min-height:190px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;perspective:1000px}
+.flashcard-inner{display:block;position:relative;min-height:190px;width:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.study-flashcard.flipped .flashcard-inner{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--line,#30343a);border-radius:16px;background:var(--panel,#17191e);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flashcard-face small{color:var(--muted,#a4a9b1);font-size:10px;letter-spacing:.12em}
+.flashcard-face b{font-size:16px;line-height:1.5}
+.flashcard-face em{color:var(--muted,#a4a9b1);font-size:12px;font-style:normal}
+.flashcard-back{transform:rotateY(180deg);background:var(--panel2,#20232a)}
+.flashcard-tip{margin-top:12px}
