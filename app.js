@@ -157,7 +157,7 @@ function todayView(){return `
    <button type="button" class="reader-btn" onclick="resumeLessonReader()">▶ Continuar</button>
    <button type="button" class="reader-btn reader-stop" onclick="stopLessonReader()">■ Parar</button>
   </div>
-  <div class="reader-settings"><label for="reader-voice">Voz</label><select id="reader-voice" aria-label="Escolher voz da leitura"><option value="">Carregando vozes disponíveis...</option></select><label for="reader-rate">Velocidade</label><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.85">Mais devagar</option><option value="1" selected>Normal</option><option value="1.15">Um pouco mais rápido</option><option value="1.3">Rápido</option></select><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
+  <div class="reader-settings"><label for="reader-voice">Voz</label><select id="reader-voice" aria-label="Escolher voz da leitura"><option value="">Carregando vozes disponíveis...</option></select><label for="reader-rate">Velocidade</label><div class="reader-rate-controls"><button type="button" class="reader-btn" onclick="changeLessonRate(-0.1)" aria-label="Diminuir velocidade">−</button><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.7">0,7×</option><option value="0.8">0,8×</option><option value="0.9">0,9×</option><option value="1" selected>1× · Normal</option><option value="1.1">1,1×</option><option value="1.2">1,2×</option><option value="1.3">1,3×</option><option value="1.4">1,4×</option><option value="1.5">1,5×</option><option value="1.6">1,6×</option></select><button type="button" class="reader-btn" onclick="changeLessonRate(0.1)" aria-label="Aumentar velocidade">+</button></div><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
  </section>
 <section class="session-plan">
  <div class="session-plan-head"><div><div class="section-kicker">PLANO DA SESSÃO</div><h2>O percurso de hoje</h2><p>Tempo estimado de trabalho ativo. Faça uma pausa curta quando precisar.</p></div><span class="session-total">195 min</span></div>
@@ -564,6 +564,23 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = populateReaderVoices;
   window.addEventListener("load", populateReaderVoices);
 }
+
+window.changeLessonRate = (delta) => {
+  const select = document.querySelector("#reader-rate");
+  if (!select) return;
+  const current = Number(select.value || 1);
+  const next = Math.max(0.7, Math.min(1.6, Math.round((current + delta) * 10) / 10));
+  select.value = String(next);
+  if (select.value !== String(next)) {
+    const option = new Option(next.toFixed(1).replace(".", ",") + "×", String(next), true, true);
+    select.add(option);
+  }
+  if ("speechSynthesis" in window && lessonReaderActive && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+    window.speechSynthesis.cancel();
+    speakNextLessonChunk();
+  }
+  setReaderStatus("Velocidade ajustada para " + next.toFixed(1).replace(".", ",") + "×.");
+};
 
 function setReaderStatus(message) {
   const status = document.querySelector("#reader-status");
