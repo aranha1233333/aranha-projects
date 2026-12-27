@@ -57,7 +57,7 @@ function renderPage(page) {
   document.querySelector("#breadcrumb-current").textContent = pageNames[page] || "VISÃO GERAL";
   const content = document.querySelector("#page-content");
   const views = {
-    overview: overviewView, today: todayView, curriculum: curriculumView, python: pythonView, editor: editorView,
+    overview: overviewView, today: todayView, flashcards: flashcardsView, curriculum: curriculumView, python: pythonView, editor: editorView,
     projects: projectsView, assessments: assessmentsView, english: englishView, enem: enemView
   };
   try {
@@ -281,6 +281,20 @@ analysis_json = json.dumps({"syntax_ok": syntax_ok, "syntax_message": syntax_mes
 };
 window.sendTutorQuestion=()=>{const field=document.querySelector("#tutor-question");const question=field?.value.trim();if(!question){alert("Escreva sua dúvida primeiro.");return;}const prompt="Estou estudando Engenharia de Software na minha formação. Estamos na Aula 5, Programação Orientada a Objetos com Python. Minha dúvida é: "+question+" Explique em português, passo a passo, considerando que estou aprendendo.";navigator.clipboard?.writeText(prompt).catch(()=>{});window.open("https://chatgpt.com/","_blank","noopener");alert("Mensagem copiada. Cole na conversa do ChatGPT que abriu.");};
 
+function flashcardsView(){
+ const cards=[
+  ["O que é uma classe em Python?","É um modelo que define dados e comportamentos dos objetos."],
+  ["O que é um objeto?","É uma instância criada a partir de uma classe."],
+  ["Para que serve __init__?","Para inicializar os atributos quando o objeto é criado."],
+  ["O que significa self?","É a referência à instância que está usando o método."],
+  ["O que é um atributo?","É um dado armazenado no objeto, como título ou autor."],
+  ["O que é um método?","É uma função definida na classe que representa um comportamento."],
+  ["Dois objetos da mesma classe são iguais?","Não necessariamente. Cada um pode ter seu próprio estado."],
+  ["Por que validar antes de alterar o estado?","Para impedir operações inválidas e manter os dados consistentes."]
+ ];
+ const cardsHtml=cards.map(function(card,i){return '<button type="button" class="study-flashcard" aria-label="Virar flashcard" onclick="this.classList.toggle(\'flipped\')"><span class="flashcard-inner"><span class="flashcard-face flashcard-front"><small>PERGUNTA · '+String(i+1).padStart(2,"0")+'</small><b>'+card[0]+'</b><em>Toque para revelar ↻</em></span><span class="flashcard-face flashcard-back"><small>RESPOSTA · '+String(i+1).padStart(2,"0")+'</small><b>'+card[1]+'</b><em>Toque para voltar ↻</em></span></span></button>';}).join("");
+ return '<div class="page-intro"><div class="eyebrow">REVISÃO RÁPIDA · AULA 05</div><h1>Flashcards da aula do dia<span class="purple-dot">.</span></h1><p class="muted">Perguntas de nível médio-fácil sobre Programação Orientada a Objetos. Toque em um cartão para virar e conferir a resposta.</p></div><div class="flashcard-grid">'+cardsHtml+'</div><p class="muted-note flashcard-tip">Tente responder mentalmente antes de virar cada cartão. A ideia é treinar a lembrança, não apenas reler o conteúdo.</p>';
+}
 function curriculumView() {
   return `<div class="page-intro"><div class="eyebrow">TRILHA DE APRENDIZAGEM</div><h1>Minha formação<span class="purple-dot">.</span></h1><p class="muted">Uma sequência progressiva: da lógica aos sistemas completos.</p></div>
   <div class="curriculum-summary"><div><span class="eyebrow">PROGRESSO DA TRILHA</span><h3>${completedCount()} de ${lessons.length} etapas concluídas</h3></div><div class="big-progress">${progressPercent()}%</div></div>
