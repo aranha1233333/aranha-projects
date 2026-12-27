@@ -147,7 +147,7 @@ function overviewView() {
 
 function todayView(){return `
 <div class="lesson-hero lesson-hero-wide">
- <div><div class="eyebrow">FORMAÇÃO EM ENGENHARIA DE SOFTWARE · AULA 05</div><h1>Programação Orientada a Objetos<span class="purple-dot">.</span></h1><p>Da lógica procedural à modelagem de sistemas: você vai construir soluções usando classes e objetos, sem receber o código pronto.</p><div class="lesson-meta"><span>PYTHON</span><span>NÍVEL: INTERMEDIÁRIO INICIAL</span><span>SESSÃO ESTIMADA: 2H40</span></div></div><div class="lesson-number">05</div>
+ <div><div class="eyebrow">FORMAÇÃO EM ENGENHARIA DE SOFTWARE · AULA 05</div><h1>Programação Orientada a Objetos<span class="purple-dot">.</span></h1><p>Da lógica procedural à modelagem de sistemas: você vai construir soluções usando classes e objetos, sem receber o código pronto.</p><div class="lesson-meta"><span>PYTHON</span><span>NÍVEL: INTERMEDIÁRIO INICIAL</span><span>SESSÃO ESTIMADA: 3H15</span></div></div><div class="lesson-number">05</div>
 </div>
  <section class="lesson-reader" aria-label="Leitor da aula">
   <div class="reader-copy"><span class="reader-icon" aria-hidden="true">♫</span><div><b>Ouvir conteúdo da aula</b><small>Leitura em voz alta do texto e das explicações desta página.</small></div></div>
@@ -160,16 +160,17 @@ function todayView(){return `
   <div class="reader-settings"><label for="reader-voice">Voz</label><select id="reader-voice" aria-label="Escolher voz da leitura"><option value="">Carregando vozes disponíveis...</option></select><label for="reader-rate">Velocidade</label><select id="reader-rate" aria-label="Velocidade da leitura"><option value="0.85">Mais devagar</option><option value="1" selected>Normal</option><option value="1.15">Um pouco mais rápido</option><option value="1.3">Rápido</option></select><span id="reader-status" role="status" aria-live="polite">Pronto para ler.</span></div>
  </section>
 <section class="session-plan">
- <div class="session-plan-head"><div><div class="section-kicker">PLANO DA SESSÃO</div><h2>O percurso de hoje</h2><p>Tempo estimado de trabalho ativo. Faça uma pausa curta quando precisar.</p></div><span class="session-total">160 min</span></div>
+ <div class="session-plan-head"><div><div class="section-kicker">PLANO DA SESSÃO</div><h2>O percurso de hoje</h2><p>Tempo estimado de trabalho ativo. Faça uma pausa curta quando precisar.</p></div><span class="session-total">195 min</span></div>
  <div class="session-timeline">
   <div><i>01</i><b>Recuperação da Aula 4</b><span>10 min</span><small>Relembrar conceitos sem consultar anotações.</small></div>
   <div><i>02</i><b>Revisão aplicada</b><span>15 min</span><small>Interpretar um problema e identificar dados e comportamentos.</small></div>
-  <div><i>03</i><b>Conteúdo novo</b><span>25 min</span><small>Classes, instâncias, atributos, métodos, self e __init__.</small></div>
-  <div><i>04</i><b>Estudo em vídeo</b><span>20 min</span><small>Assistir a um trecho selecionado e registrar dúvidas.</small></div>
-  <div><i>05</i><b>Laboratório de implementação</b><span>40 min</span><small>Resolver tarefas sem código inicial nem passo a passo.</small></div>
-  <div><i>06</i><b>Desafio de projeto</b><span>30 min</span><small>Construir uma solução completa com critérios de aceitação.</small></div>
-  <div><i>07</i><b>Avaliação</b><span>10 min</span><small>Questões de interpretação e análise de código.</small></div>
-  <div><i>08</i><b>Fechamento e registro</b><span>10 min</span><small>Explicar decisões e anotar o que precisa de revisão.</small></div>
+  <div><i>03</i><b>Reforço completo da Aula 4</b><span>35 min</span><small>Revisar variáveis, tipos, entradas, conversões, operadores, condições e porcentagem.</small></div>
+  <div><i>04</i><b>Conteúdo novo</b><span>25 min</span><small>Classes, instâncias, atributos, métodos, self e __init__.</small></div>
+  <div><i>05</i><b>Estudo em vídeo</b><span>20 min</span><small>Assistir a um trecho selecionado e registrar dúvidas.</small></div>
+  <div><i>06</i><b>Laboratório de implementação</b><span>40 min</span><small>Resolver tarefas sem código inicial nem passo a passo.</small></div>
+  <div><i>07</i><b>Desafio de projeto</b><span>30 min</span><small>Construir uma solução completa com critérios de aceitação.</small></div>
+  <div><i>08</i><b>Avaliação</b><span>10 min</span><small>Questões de interpretação e análise de código.</small></div>
+  <div><i>09</i><b>Fechamento e registro</b><span>10 min</span><small>Explicar decisões e anotar o que precisa de revisão.</small></div>
  </div>
 </section>
 
@@ -177,7 +178,110 @@ function todayView(){return `
 <div class="lesson-main lesson-main-wide">
  <section class="lesson-section chat-message teacher-message"><div class="message-head"><span class="message-avatar">A</span><div><b>Professor</b><small>ABERTURA DA AULA</small></div></div><h2>Objetivo de aprendizagem</h2><p>Ao final, você deverá conseguir modelar um problema simples com classes, criar objetos independentes, definir estado e comportamento, e explicar por que escolheu essa estrutura.</p><div class="outcome-grid"><div><b>Você precisa compreender</b><small>Classe, objeto, instância, atributo, método, construtor e self.</small></div><div><b>Você precisa demonstrar</b><small>Conseguir projetar e implementar uma solução sem copiar um exemplo.</small></div><div><b>Você precisa justificar</b><small>Explicar como os objetos colaboram e por que a modelagem faz sentido.</small></div></div></section>
  <section class="lesson-section"><div class="section-kicker">01 · RECUPERAÇÃO DA AULA 4</div><h2>O que ficou da última aula?</h2><p>Na Aula 4, o conteúdo originalmente planejado em Java foi adaptado para Python, conforme sua preferência. O foco foi consolidar fundamentos: variáveis e tipos, <code>type()</code>, entrada e saída com <code>input()</code> e <code>print()</code>, conversões, operadores, condicionais, indentação e cálculo de porcentagem. A aplicação foi um sistema de compras com desconto de 10%.</p><div class="recap-grid"><div><b>Dados</b><small>int, float, str, bool e atribuição de valores.</small></div><div><b>Entrada e saída</b><small>Receber informações, converter tipos e exibir resultados.</small></div><div><b>Decisão</b><small>Operadores relacionais e lógicos, if/else.</small></div><div><b>Aplicação</b><small>Regra de negócio simples: calcular desconto e total.</small></div></div><div class="teacher-note"><b>Recuperação ativa · 10 minutos</b><p>Sem abrir a aula anterior, escreva em papel ou no campo de notas três coisas: como converter uma entrada em número, como uma condição decide um caminho e como calcular um desconto percentual. Depois confira suas anotações. Não é para decorar, é para descobrir o que você realmente lembra.</p></div></section>
- <section class="lesson-section"><div class="section-kicker">02 · CONCEITOS E MODELO MENTAL</div><h2>Por que existe orientação a objetos?</h2><p>Em programas pequenos, variáveis e funções isoladas podem bastar. Quando o sistema cresce, dados relacionados e operações sobre esses dados precisam de organização. A orientação a objetos permite agrupar estado e comportamento em unidades chamadas objetos.</p><div class="concept-pair"><div><span>CLASSE</span><b>Modelo</b><small>Define estrutura e comportamento possíveis.</small></div><div class="concept-arrow">→</div><div><span>OBJETO</span><b>Instância</b><small>Uma entidade criada a partir da classe, com seu próprio estado.</small></div></div><p><b>Atributo</b> é um dado associado ao objeto. <b>Método</b> é uma função definida na classe que descreve um comportamento. <code>self</code> referencia a instância que está executando o método. <code>__init__</code> inicializa o estado quando uma instância é criada.</p><div class="teacher-note"><b>Distinção importante</b><p>A classe não é o objeto. A classe define como objetos daquele tipo podem ser estruturados. Duas instâncias da mesma classe podem manter dados diferentes.</p></div></section>
+ 
+ <section class="lesson-section aula4-review-section">
+  <div class="section-kicker">02 · REFORÇO COMPLETO DA AULA 4</div>
+  <h2>Vamos reconstruir a base, sem pular etapas.</h2>
+  <p>Esta parte é uma revisão de verdade, não um resumo de cinco linhas. Vamos retomar os mesmos assuntos da Aula 4 com explicações novas, exemplos diferentes e exercícios que exigem mais raciocínio. A POO continua sendo o próximo assunto, mas primeiro vamos deixar os fundamentos firmes.</p>
+  <div class="review-callout"><b>Meta desta revisão</b><span>Conseguir receber dados, escolher os tipos corretos, fazer cálculos, comparar valores e construir decisões com segurança.</span></div>
+
+  <div class="review-topic">
+   <span class="review-topic-number">01</span><div><h3>Variáveis: guardar informações</h3>
+   <p>Uma variável é um nome associado a um valor. Pense nela como uma etiqueta em uma caixa: o nome ajuda a identificar o que está guardado. O sinal <code>=</code> atribui um valor, não compara dois valores.</p>
+   <pre class="review-code"><code>nome_livro = "O Hobbit"
+quantidade = 3
+preco = 42.90
+disponivel = True</code></pre>
+   <p>O valor pode ser atualizado durante o programa. Escolha nomes que expliquem o conteúdo, como <code>preco_total</code>, em vez de nomes vagos como <code>x</code>.</p></div>
+  </div>
+  <div class="review-topic">
+   <span class="review-topic-number">02</span><div><h3>Tipos de dados e <code>type()</code></h3>
+   <p>O tipo indica que espécie de informação está sendo armazenada. Os quatro tipos fundamentais desta revisão são:</p>
+   <div class="review-type-grid"><div><b>int</b><span>Número inteiro</span><code>idade = 16</code></div><div><b>float</b><span>Número decimal</span><code>preco = 19.90</code></div><div><b>str</b><span>Texto</span><code>nome = "Ana"</code></div><div><b>bool</b><span>Verdadeiro ou falso</span><code>ativo = True</code></div></div>
+   <p>Use <code>type(valor)</code> para descobrir o tipo. Isso é útil quando o resultado não se comporta como você esperava.</p>
+   <pre class="review-code"><code>preco = 19.90
+print(type(preco))</code></pre>
+   <p>A saída será <code>&lt;class 'float'&gt;</code>, porque o valor tem parte decimal.</p></div>
+  </div>
+  <div class="review-topic">
+   <span class="review-topic-number">03</span><div><h3>Entrada e saída: <code>input()</code> e <code>print()</code></h3>
+   <p><code>input()</code> recebe o que a pessoa digita. Um detalhe que costuma causar confusão: o resultado de <code>input()</code> é texto (<code>str</code>), mesmo quando a pessoa digita números.</p>
+   <pre class="review-code"><code>nome = input("Nome do cliente: ")
+print("Bem-vindo,", nome)</code></pre>
+   <p>Para mostrar resultados, use <code>print()</code>. Você também pode organizar mensagens com f-strings:</p>
+   <pre class="review-code"><code>produto = "Caderno"
+preco = 12.5
+print(f"{produto}: R$ {preco:.2f}")</code></pre>
+  </div></div>
+  <div class="review-topic">
+   <span class="review-topic-number">04</span><div><h3>Conversão de tipos</h3>
+   <p>Se precisar fazer contas com algo recebido por <code>input()</code>, converta o texto para número. Use <code>int()</code> para inteiros e <code>float()</code> para valores decimais.</p>
+   <pre class="review-code"><code>quantidade = int(input("Quantidade: "))
+preco = float(input("Preço unitário: "))
+total = quantidade * preco
+print(f"Total: R$ {total:.2f}")</code></pre>
+   <p>Sem a conversão, o sinal <code>+</code> pode juntar textos em vez de somar números. Por exemplo, juntar <code>"2"</code> com <code>"3"</code> produz <code>"23"</code>, não <code>5</code>.</p>
+  </div></div>
+  <div class="review-topic">
+   <span class="review-topic-number">05</span><div><h3>Operadores: fazer contas e comparações</h3>
+   <div class="review-operator-grid"><div><b>Aritméticos</b><span><code>+</code> soma · <code>-</code> subtração · <code>*</code> multiplicação · <code>/</code> divisão · <code>%</code> resto</span></div><div><b>Comparação</b><span><code>==</code> igual · <code>!=</code> diferente · <code>&gt;</code> maior · <code>&lt;</code> menor · <code>&gt;=</code> maior ou igual</span></div><div><b>Lógicos</b><span><code>and</code> exige as duas condições · <code>or</code> aceita pelo menos uma · <code>not</code> inverte o resultado</span></div></div>
+   <p>Atenção à diferença: <code>=</code> guarda um valor; <code>==</code> pergunta se dois valores são iguais. O operador <code>%</code> devolve o resto da divisão e pode ajudar a identificar números pares.</p>
+  </div></div>
+  <div class="review-topic">
+   <span class="review-topic-number">06</span><div><h3>Decisões com <code>if</code>, <code>elif</code> e <code>else</code></h3>
+   <p>Uma condição permite que o programa escolha o que fazer. O <code>if</code> testa uma condição; o <code>elif</code> testa outra possibilidade; o <code>else</code> cobre os casos restantes.</p>
+   <pre class="review-code"><code>estoque = 4
+
+if estoque > 5:
+    print("Estoque suficiente")
+elif estoque > 0:
+    print("Estoque baixo")
+else:
+    print("Produto indisponível")</code></pre>
+   <p><b>Indentação importa:</b> os espaços antes de <code>print()</code> indicam que a linha pertence à condição. Em Python, isso faz parte da estrutura do programa, não é decoração.</p>
+  </div></div>
+  <div class="review-topic">
+   <span class="review-topic-number">07</span><div><h3>Porcentagem aplicada a uma compra</h3>
+   <p>Para calcular 10% de um valor, multiplique o valor por <code>0.10</code>. Para descobrir o preço com desconto, subtraia o desconto do preço original.</p>
+   <pre class="review-code"><code>preco = 150.00
+desconto = preco * 0.10
+total = preco - desconto
+print(f"Desconto: R$ {desconto:.2f}")
+print(f"Total: R$ {total:.2f}")</code></pre>
+   <p>Neste exemplo, o desconto é R$ 15,00 e o total fica R$ 135,00. O programa precisa separar as etapas para não confundir o valor do desconto com o preço final.</p>
+  </div></div>
+
+  <section class="review-videos">
+   <div class="section-kicker">VÍDEOS NOVOS · EXPLICAÇÕES ALTERNATIVAS</div><h3>Assista para reforçar cada parte</h3>
+   <p>Separei aulas diferentes do vídeo de POO que aparece mais abaixo. Assista na ordem e pause quando o professor apresentar um exemplo para tentar prever o resultado.</p>
+   <a class="review-video-card" href="https://www.youtube.com/watch?v=dfwA6Zj1LB4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/dfwA6Zj1LB4/hqdefault.jpg" alt="Miniatura do vídeo sobre variáveis, tipos de dados e operadores"><span><small>HASHTAG PROGRAMAÇÃO · FUNDAMENTOS</small><b>Variáveis, tipos de dados e operadores</b><em>Assista ao vídeo ↗</em></span></a>
+   <a class="review-video-card" href="https://www.youtube.com/watch?v=hdDHg1p3YVc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/hdDHg1p3YVc/hqdefault.jpg" alt="Miniatura do Curso em Vídeo sobre tipos primitivos e soma em Python"><span><small>CURSO EM VÍDEO · TIPOS PRIMITIVOS</small><b>Tipos primitivos, entrada e soma em Python</b><em>Assista ao vídeo ↗</em></span></a>
+   <a class="review-video-card" href="https://www.youtube.com/watch?v=t72JckahXfk" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/t72JckahXfk/hqdefault.jpg" alt="Miniatura da aula sobre if, else e comparações"><span><small>HASHTAG PROGRAMAÇÃO · DECISÕES</small><b>Condições, comparações, if, else e elif</b><em>Assista ao vídeo ↗</em></span></a>
+  </section>
+
+  <section class="review-practice">
+   <div class="section-kicker">EXERCÍCIOS · REVISÃO COM NÍVEL MAIS ALTO</div><h3>Parte A · Interpretação e raciocínio</h3>
+   <p>São oito questões de múltipla escolha. Leia o enunciado com atenção: algumas exigem acompanhar mais de uma operação.</p>
+   <div class="quiz-question"><b>1. O programa recebe dois valores com input(): "12" e "8". Depois executa resultado = primeiro + segundo, sem conversão. O que acontece?</b>${quiz("r4q1",["O resultado será 20","O resultado será 128, pois os textos são concatenados","O Python converte automaticamente para float","O programa sempre apresenta erro de sintaxe","O resultado será 12.8"])}</div>
+   <div class="quiz-question"><b>2. Uma loja recebe o preço como texto e precisa calcular 3 unidades. Qual linha converte corretamente o preço para decimal?</b>${quiz("r4q2",["preco = str(input())","preco = bool(input())","preco = float(input())","preco = type(input())","preco = input(float)"])}</div>
+   <div class="quiz-question"><b>3. Considere: valor = 17; resultado = valor // 5. Qual será o resultado?</b>${quiz("r4q3",["2","3","3.4","4","5"])}</div>
+   <div class="quiz-question"><b>4. Qual expressão verifica se estoque é maior que zero E se ativo é verdadeiro?</b>${quiz("r4q4",["estoque > 0 or ativo == True","estoque = 0 and ativo","estoque > 0 and ativo == True","estoque < 0 and ativo == False","estoque == ativo"])}</div>
+   <div class="quiz-question"><b>5. Um produto custa R$ 240. O desconto é de 15%. Qual é o preço final?</b>${quiz("r4q5",["R$ 36,00","R$ 204,00","R$ 215,00","R$ 225,00","R$ 276,00"])}</div>
+   <div class="quiz-question"><b>6. Um programa deve mostrar "Aprovado" quando nota for maior ou igual a 7. Qual condição representa exatamente essa regra?</b>${quiz("r4q6",["nota > 7","nota == 7","nota <= 7","nota >= 7","nota != 7"])}</div>
+   <div class="quiz-question"><b>7. Observe: saldo = 100; compra = 130. A condição if compra <= saldo: será verdadeira?</b>${quiz("r4q7",["Sim, porque 130 é maior que 100","Sim, porque os dois valores são positivos","Não, porque 130 é maior que o saldo de 100","Não, porque o operador <= compara textos","Não, porque saldo deveria ser float"])}</div>
+   <div class="quiz-question"><b>8. Em Python, por que o bloco de comandos de um if precisa estar indentado?</b>${quiz("r4q8",["Para o programa executar mais rápido","Para indicar quais instruções pertencem ao bloco condicional","Para transformar int em float","Para declarar uma variável global","Para substituir os dois-pontos"])}</div>
+   <button class="hero-btn" onclick="gradeAula4ReviewQuiz()">Corrigir revisão da Aula 4</button><div id="aula4-review-result" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <section class="review-practice">
+   <div class="section-kicker">PARTE B · DESAFIOS DE CÓDIGO</div><h3>Agora resolva sem alternativas</h3>
+   <p>Não há código inicial nem solução escondida. Você precisa planejar, escrever, executar e testar. Os desafios começam com aplicação e terminam com uma regra de negócio mais trabalhosa.</p>
+   <article class="review-challenge"><span>DESAFIO 01 · INTERMEDIÁRIO</span><h4>Resumo de compra</h4><p>Peça o nome de um produto, seu preço unitário e a quantidade comprada. Calcule o subtotal. Se o subtotal for igual ou superior a R$ 200, aplique 12% de desconto; caso contrário, não aplique desconto. Exiba nome, quantidade, subtotal, desconto e total final, com duas casas decimais.</p><small>Teste também uma compra abaixo de R$ 200 e outra exatamente em R$ 200.</small></article>
+   <article class="review-challenge"><span>DESAFIO 02 · INTERMEDIÁRIO AVANÇADO</span><h4>Classificador de desempenho</h4><p>Receba três notas de um estudante, calcule a média e classifique: média a partir de 7 = "Aprovado"; de 5 até abaixo de 7 = "Recuperação"; abaixo de 5 = "Reprovado". Se alguma nota estiver abaixo de 0 ou acima de 10, informe que os dados são inválidos e não classifique.</p><small>Teste limites: 0, 5, 7 e 10. Pense na ordem das condições.</small></article>
+   <article class="review-challenge"><span>DESAFIO 03 · DESAFIO DE LÓGICA</span><h4>Caixa de livraria com regras combinadas</h4><p>Receba o preço de um livro e a quantidade. Calcule o subtotal. A livraria oferece 5% de desconto para subtotal a partir de R$ 100 e 10% a partir de R$ 250. Clientes cadastrados recebem mais 3 pontos percentuais de desconto, mas o desconto total nunca pode passar de 15%. Se a quantidade ou o preço forem menores ou iguais a zero, rejeite a operação. Mostre o subtotal, percentual aplicado, valor descontado e total final.</p><small>Você precisará combinar entrada, conversão, operadores, condições e porcentagem. Teste valores nos limites de R$ 100 e R$ 250.</small></article>
+  </section>
+ </section>
+<section class="lesson-section"><div class="section-kicker">02 · CONCEITOS E MODELO MENTAL</div><h2>Por que existe orientação a objetos?</h2><p>Em programas pequenos, variáveis e funções isoladas podem bastar. Quando o sistema cresce, dados relacionados e operações sobre esses dados precisam de organização. A orientação a objetos permite agrupar estado e comportamento em unidades chamadas objetos.</p><div class="concept-pair"><div><span>CLASSE</span><b>Modelo</b><small>Define estrutura e comportamento possíveis.</small></div><div class="concept-arrow">→</div><div><span>OBJETO</span><b>Instância</b><small>Uma entidade criada a partir da classe, com seu próprio estado.</small></div></div><p><b>Atributo</b> é um dado associado ao objeto. <b>Método</b> é uma função definida na classe que descreve um comportamento. <code>self</code> referencia a instância que está executando o método. <code>__init__</code> inicializa o estado quando uma instância é criada.</p><div class="teacher-note"><b>Distinção importante</b><p>A classe não é o objeto. A classe define como objetos daquele tipo podem ser estruturados. Duas instâncias da mesma classe podem manter dados diferentes.</p></div></section>
  <section class="lesson-section"><div class="section-kicker">03 · LEITURA TÉCNICA</div><h2>Analise antes de escrever.</h2><p>Considere uma aplicação de biblioteca. O sistema precisa representar livros, leitores e empréstimos. Antes de programar, pense quais informações pertencem a cada entidade e quais ações o sistema precisa oferecer. Essa etapa de modelagem evita transformar todo problema em uma coleção desorganizada de variáveis.</p><div class="analysis-table"><div><b>Elemento</b><b>Pergunta de projeto</b></div><div><span>Estado</span><span>Quais dados precisam continuar associados à entidade?</span></div><div><span>Comportamento</span><span>Quais operações fazem sentido para essa entidade?</span></div><div><span>Responsabilidade</span><span>O que essa classe deve fazer e o que pertence a outra?</span></div></div></section>
  <section class="lesson-section"><div class="section-kicker">04 · VÍDEO DE ESTUDO</div><h2>Aprofundamento em classes e objetos</h2><p>Use o vídeo como apoio para consolidar os conceitos. Não copie o código durante a explicação: pause e tente prever o resultado antes de continuar.</p><a class="video-feature" href="https://www.youtube.com/watch?v=97A_Cyyh-eU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/97A_Cyyh-eU/hqdefault.jpg" alt="Miniatura da aula em português sobre classes e orientação a objetos em Python"><div class="video-feature-info"><span class="section-kicker">HASHTAG PROGRAMAÇÃO · EM PORTUGUÊS</span><b>Como Funcionam Classes e Programação Orientada a Objetos em Python</b><small>Explicação em português com exemplo prático · cerca de 10 minutos</small><em>Assistir aula em português ↗</em></div></a><p class="muted-note">Para aprofundar depois, consulte também a <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dn_RXXoa3Ameh77f95Hgwv3" target="_blank" rel="noopener">playlist de POO em Python do Curso em Vídeo</a>, também em português.</p></section>
  <section class="lesson-section"><div class="section-kicker">05 · LABORATÓRIO AUTÔNOMO</div><h2>Agora você implementa. Sem molde.</h2><p>Não há código inicial, pseudocódigo ou sequência de comandos. Leia os requisitos, planeje a solução e escreva do zero. Se travar, descreva primeiro o problema com suas palavras; peça uma pista conceitual, não a resposta pronta.</p><div class="challenge-brief"><div class="challenge-level">DESAFIO 01 · MODELAGEM</div><h3>Cadastro de biblioteca</h3><p>Implemente um pequeno domínio de biblioteca com as seguintes regras:</p><ul><li>Deve existir uma classe que represente um livro e mantenha título, autor e disponibilidade.</li><li>O sistema deve permitir consultar os dados de um livro sem acessar diretamente a representação interna do objeto.</li><li>Deve ser possível registrar empréstimo e devolução, respeitando o estado atual de disponibilidade.</li><li>Uma operação inválida não pode alterar o estado do objeto.</li><li>Crie pelo menos três instâncias e demonstre cenários diferentes.</li><li>O programa deve apresentar mensagens compreensíveis para cada operação.</li></ul><h4>Critérios de aceitação</h4><ol><li>O mesmo livro não pode ser emprestado duas vezes seguidas.</li><li>Não deve ser possível devolver um livro que já está disponível.</li><li>O estado de uma instância não pode alterar o estado das outras.</li><li>O código deve ter nomes claros e responsabilidades coerentes.</li><li>Você deve explicar em texto como cada requisito foi atendido.</li></ol><p class="no-hints">Não há exemplo pronto nesta atividade. A solução é sua.</p></div><textarea id="code-editor" class="code-editor code-editor-large" spellcheck="false" placeholder="Escreva sua solução completa aqui, começando do zero..."></textarea><div class="editor-actions"><button class="subtle-btn" onclick="copyCode()">Copiar código</button><a class="resource-link" target="_blank" rel="noopener" href="https://colab.research.google.com/#create=true">Executar no Google Colab ↗</a><button type="button" class="hero-btn" id="grade-code-button" onclick="gradeLessonCode()">Corrigir meu código</button></div><div id="code-grade-result" class="code-grade-result" aria-live="polite"></div><p class="muted-note">A correção verifica sintaxe e critérios estruturais do exercício. Ela ajuda a encontrar pontos faltando, mas a análise final também considera se as regras funcionam corretamente.</p></section>
