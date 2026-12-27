@@ -206,3 +206,29 @@ body{font-size:16px}
 .exam-questions .quiz-option:has(input:checked){background:rgba(139,92,246,.12)}
 .exam-questions .quiz-option input{margin-top:3px;accent-color:#9b83ff}
 @media(max-width:600px){.exam-accordion>summary{padding:15px}.exam-questions{padding:4px 12px 16px}.exam-questions .quiz-question{padding:12px}}
+
+
+/* Reforço didático da Aula 4 dentro da Aula 5 */
+.aula4-review-section{border-top:1px solid var(--line,rgba(255,255,255,.1));padding-top:28px}
+.review-callout{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:12px;background:rgba(139,92,246,.07);margin:18px 0 24px}
+.review-callout b{font-size:.95rem}.review-callout span{color:var(--muted,#a5a5b3);line-height:1.6}
+.review-topic{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.09))}
+.review-topic-number{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(139,92,246,.14);font-weight:700}
+.review-topic h3,.review-videos h3,.review-practice h3{margin:0 0 10px;font-size:1.15rem}
+.review-topic p{line-height:1.7;color:var(--muted,#b0b0bd);margin:10px 0}
+.review-code{overflow:auto;padding:14px 16px;border-radius:10px;background:#101116;border:1px solid rgba(255,255,255,.09);color:#e8e6f2;line-height:1.65;font-size:.9rem}
+.review-type-grid,.review-operator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.review-type-grid>div,.review-operator-grid>div{display:grid;gap:5px;padding:13px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px}
+.review-type-grid span,.review-operator-grid span{font-size:.88rem;color:var(--muted,#a5a5b3);line-height:1.5}
+.review-type-grid code{font-size:.82rem}
+.review-videos,.review-practice{margin-top:28px;padding-top:22px;border-top:1px solid var(--line,rgba(255,255,255,.1))}
+.review-videos>p,.review-practice>p{color:var(--muted,#a5a5b3);line-height:1.65}
+.review-video-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px;align-items:center;padding:12px;margin:12px 0;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;text-decoration:none;color:inherit;transition:border-color .2s ease}
+.review-video-card:hover{border-color:rgba(160,130,255,.6)}
+.review-video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.review-video-card span{display:grid;gap:6px}.review-video-card small,.review-challenge>span{font-size:.7rem;letter-spacing:.07em;color:var(--muted,#a5a5b3)}
+.review-video-card b{line-height:1.35}.review-video-card em{font-style:normal;color:var(--purple,#b49aff);font-size:.85rem}
+.review-practice .quiz-question{margin:15px 0;padding:16px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px}
+.review-challenge{padding:18px;margin:14px 0;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px}
+.review-challenge h4{font-size:1.05rem;margin:8px 0}.review-challenge p{line-height:1.7;color:var(--muted,#b0b0bd)}.review-challenge small{color:var(--muted,#a5a5b3);line-height:1.5;display:block}
+@media(max-width:600px){.review-topic{grid-template-columns:30px minmax(0,1fr);gap:10px}.review-topic-number{width:28px;height:28px}.review-type-grid,.review-operator-grid{grid-template-columns:1fr}.review-video-card{grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px}.review-video-card b{font-size:.9rem}.review-practice .quiz-question{padding:12px}}
