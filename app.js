@@ -304,6 +304,16 @@ window.copyCode=async()=>{const el=document.querySelector("#code-editor");try{aw
 window.gradeCustomQuiz=(resultId,answers)=>{const result=document.getElementById(resultId);let score=0,items=[];for(const [name,data] of Object.entries(answers)){const selected=document.querySelector('input[name="'+name+'"]:checked');if(selected&&selected.value===data[0]){score++;items.push('<div class="quiz-feedback-row correct"><b>'+name.toUpperCase()+': correta ✓</b><small>'+data[1]+'</small></div>');}else{items.push('<div class="quiz-feedback-row incorrect"><b>'+name.toUpperCase()+': '+(selected?'incorreta (marcada '+selected.value.toUpperCase()+')':'não respondida')+'. Resposta: '+data[0].toUpperCase()+'.</b><small>'+data[1]+'</small></div>');}}result.innerHTML='<strong>Resultado: '+score+'/'+Object.keys(answers).length+' acertos</strong><div class="quiz-feedback-list">'+items.join('')+'</div>';result.scrollIntoView({behavior:'smooth',block:'nearest'});};
 window.gradeEnglishQuiz=()=>gradeCustomQuiz("english-quiz-result",{en1:["b","“File” significa arquivo."],en2:["c","“Bug” é um erro ou defeito em um programa."],en3:["b","“Output” é a saída ou resultado produzido."],en4:["a","Com “I”, usamos “study”: I study Python."],en5:["c","“Folder” significa pasta."]});
 window.gradeEnemQuiz=()=>gradeCustomQuiz("enem-quiz-result",{em1:["c","25% de 200 é 0,25 × 200 = 50."],em2:["b","Título, unidades, legenda e eixos dão contexto aos dados."],em3:["c","Reutilização e separação correta ajudam a reduzir impactos ambientais."],em4:["b","Fato é verificável; opinião expressa avaliação ou julgamento."],em5:["c","10% de R$ 80 é R$ 8; R$ 80 − R$ 8 = R$ 72."]});
+window.gradeAula4ReviewQuiz=()=>gradeCustomQuiz("aula4-review-result",{
+ r4q1:["b","input() devolve texto. Sem conversão, o operador + concatena os caracteres: \"12\" + \"8\" resulta em \"128\"."],
+ r4q2:["c","float(input()) recebe o texto digitado e converte o valor para número decimal."],
+ r4q3:["b","17 // 5 faz a divisão inteira: 5 cabe três vezes em 17."],
+ r4q4:["c","and exige que as duas condições sejam verdadeiras: estoque maior que zero e ativo verdadeiro."],
+ r4q5:["b","15% de 240 é 36. Subtraindo o desconto: 240 − 36 = 204."],
+ r4q6:["d","A expressão >= inclui tanto valores maiores que 7 quanto o próprio 7."],
+ r4q7:["c","130 <= 100 é falso, pois 130 ultrapassa o saldo disponível de 100."],
+ r4q8:["b","A indentação delimita quais linhas pertencem ao bloco do if em Python."]
+});
 window.gradeQuiz=()=>{
  const answers={q1:"b",q2:"b",q3:"c",q4:"c",q5:"b",q6:"c",q7:"b",q8:"c"};
  const explanations={
