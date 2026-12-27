@@ -398,7 +398,7 @@ function enemView() {
    </div>
   </details>
  </section>
- <section class="lesson-section"><div class="section-kicker">PRÓXIMA ETAPA</div><h2>Registre seu desempenho</h2><p>Anote quais assuntos causaram mais dúvida e o que precisa revisar na próxima sessão.</p><textarea class="reflection-box" placeholder="Questões que achei difíceis / conteúdo para revisar / dúvidas..."></textarea></section>
+ <section class="lesson-section"><div class="section-kicker">PRÓXIMA ETAPA</div><h2>Registre seu desempenho</h2><p>Anote quais assuntos causaram mais dúvida e o que precisa revisar na próxima sessão.</p><textarea class="reflection-box" placeholder="Questões que achei difíceis / conteúdo para revisar / dúvidas..."></textarea></section>`;
 }
 document.querySelector("#page-content").addEventListener("click", event => {
   const target = event.target.closest("[data-goto]");
